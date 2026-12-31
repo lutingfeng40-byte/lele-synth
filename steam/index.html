@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>乐乐的万物合成台 · 第一班车</title><link rel="icon" href="assets/wheel.webp"><link rel="stylesheet" href="station.css"><link rel="preload" href="assets/era-2-steam.webp" as="image"></head>
+<body>
+<main id="game">
+<section id="home" hidden>
+  <div class="arch"></div><div id="dial"><div></div><i></i></div>
+  <img class="hero" src="assets/lele.webp" alt="乐乐挥手欢迎你">
+  <header><h1>乐乐的万物合成台</h1><strong>蒸汽时代 · 第一班车</strong></header>
+  <div class="plinth"></div><button id="start" class="primary"><b>▶</b> 开始游戏</button>
+  <div id="modes" hidden><button id="free" class="primary">自由合成</button><button id="math" class="primary amber">数学挑战</button><button id="cancel">返回</button></div>
+</section>
+<section id="work" hidden>
+ <div id="stage">
+  <div id="scene"></div><div id="through"></div><div id="glints"></div>
+  <div id="platform"></div><div id="rail"></div>
+  <button class="prop" id="tank" aria-label="水塔取水"><img alt="" src="assets/tank.webp"><span>水塔</span></button>
+  <button class="prop" id="stove" aria-label="炉门取火"><img alt="" src="assets/stove.webp"><span>炉门</span></button>
+  <button id="driver" aria-label="乐乐扳道岔"><img id="pose" alt="乐乐" src="assets/pose4.webp"><i></i></button>
+  <div id="train"><button id="cars" aria-label="查看货车"></button><button id="hook" aria-label="车头空位"><img class="body" alt="" src="assets/loco.webp"><span id="wheels"></span><i class="rod"></i><i class="beam"></i><span id="coupler">＋ 车头</span><div id="steam"></div></button></div>
+  <div id="bridge"></div><div id="route" hidden><i></i><span></span></div>
+  <button id="sign"><strong>第一班车</strong><span id="mission"></span></button>
+  <button id="back" aria-label="回到主界面" title="回到主界面"><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9h-3v10h-5v-7h-4v7H5V11Z"/></svg><span>主界面</span></button>
+  <button id="hint" aria-expanded="false">灵感</button>
+  <div id="notice" role="status" hidden></div>
+  <button id="fast" hidden>跳过</button>
+  <div id="end" class="panel" hidden><strong id="earned"></strong><p id="result"></p><div class="row"><button class="primary" id="again"></button><button id="next">点亮街灯</button></div></div>
+  <div id="bulb" hidden><button id="light">点亮第一盏灯</button><button id="return">返回车站</button></div>
+ </div>
+ <aside hidden id="guide"><button id="close" aria-label="收起灵感">×</button><h2>灵感线索</h2><button id="clue"><span></span></button><button id="recipe">看看配方</button><h3>我的发现</h3><div id="book"></div><button id="resetRun">从头试一遍</button></aside>
+ <footer id="desk">
+  <div id="forge"><div id="choices"></div><span id="plus">＋</span><button id="slot" aria-label="合成台"></button></div>
+  <div id="dispatch" hidden><div class="row"><button id="lever">扳道岔</button><button id="cargo">换货车</button><span id="count"><button id="minus" aria-label="摘一节">−</button><b></b><button id="add" aria-label="挂一节">＋</button></span></div><div class="row"><button id="craft">合成台</button><button class="primary" id="go">发车 ▶</button><button id="tour" hidden>夜游</button></div></div>
+  <div id="nightControls" hidden><button id="horn" class="primary">鸣笛</button><button id="stop">结束夜游</button></div>
+ </footer>
+</section>
+<div id="dust" aria-hidden="true"></div>
+<button id="sound" aria-label="静音" title="静音" hidden><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<section id="opening"><div></div><i></i><span>正在加载</span><button id="skip">跳过</button></section>
+<button id="era" hidden><span class="panel"><strong>蒸汽时代</strong>蒸汽推动机器，火车把远方的货物带进城。<small>进入车站　▸</small></span></button>
+</main><script src="station.js"></script></body></html>
