@@ -530,9 +530,9 @@ body::before{
   border-color:#d88c1e;box-shadow:0 2px 0 #b87416;
 }
 
-/* ===== 消消乐级多维正反馈动画：新发现庆祝横幅 + 图鉴+1弹跳 + 进度条流光 + 乐乐欢呼 ===== */
+/* ===== 消消乐级多维正反馈动画：底中不遮挡庆祝横幅 + 顶层飘字连击夸赞 + 图鉴+1弹跳 + 进度条流光 + 乐乐欢呼 ===== */
 .discovery-banner{
-  position:absolute;top:14px;left:50%;transform:translate(-50%,-22px) scale(.86);z-index:26;
+  position:absolute;bottom:16px;left:50%;transform:translate(-50%,22px) scale(.86);z-index:32;
   display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;
   border:2px solid #f4b73f;
   background:linear-gradient(120deg,rgba(255,253,242,.98),rgba(232,252,246,.98));
@@ -540,6 +540,20 @@ body::before{
   opacity:0;pointer-events:none;transition:transform .34s cubic-bezier(.18,1.5,.38,1),opacity .28s ease;
 }
 .discovery-banner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.combo-floater{
+  position:absolute;z-index:52;pointer-events:none;white-space:nowrap;
+  font-family:var(--display);font-size:21px;font-weight:900;letter-spacing:.03em;
+  text-shadow:0 2px 0 #ffffff,0 -2px 0 #ffffff,2px 0 0 #ffffff,-2px 0 0 #ffffff,0 5px 14px rgba(20,38,58,.32);
+  transform:translate(-50%,-50%) scale(.35);
+  animation:comboFloatPop 1.18s cubic-bezier(.18,1.4,.35,1) forwards;
+}
+@keyframes comboFloatPop{
+  0%{opacity:0;transform:translate(-50%,-20%) scale(.35)}
+  22%{opacity:1;transform:translate(-50%,-68%) scale(1.22)}
+  40%{opacity:1;transform:translate(-50%,-82%) scale(1.0)}
+  75%{opacity:1;transform:translate(-50%,-115%) scale(1.0)}
+  100%{opacity:0;transform:translate(-50%,-155%) scale(.92)}
+}
 .discovery-banner-ic{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#fff8e2;border:1.5px solid #ebaf3b;flex:none}
 .discovery-banner-ic svg{width:28px;height:28px}
 .discovery-banner-copy{display:flex;flex-direction:column;gap:1px}
@@ -1023,7 +1037,8 @@ html.compact-landscape .vault-tools{padding:5px 7px!important}
 html.compact-landscape .search{height:28px!important;font-size:11.5px!important;padding:0 8px!important}
 html.compact-landscape .filters{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important;margin-top:4px!important}
 html.compact-landscape .filter{min-width:0!important;min-height:22px!important;padding:2px 2px!important;font-size:9.5px!important}
-html.compact-landscape .discovery-banner{top:6px!important;padding:5px 12px 5px 8px!important;gap:7px!important}
+html.compact-landscape .discovery-banner{bottom:8px!important;padding:5px 12px 5px 8px!important;gap:7px!important}
+html.compact-landscape .combo-floater{font-size:16px!important}
 html.compact-landscape .discovery-banner-ic{width:28px!important;height:28px!important}
 html.compact-landscape .discovery-banner-copy strong{font-size:13px!important}
 html.compact-landscape .vault-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:6px!important}
@@ -1755,7 +1770,7 @@ async function performFusion(a,b){
 }
 function finalizeFusion(pending){const{rec,rawA,rawB,mid,isNew}=pending,ms=MILESTONE_SET.has(rec.out),newMs=ms&&!discovered.has(rec.out);if(isNew)unlocked.set(rec.out,{name:rec.out,rare:rec.rare||ms,order:++unlockSeq});discovered.set(rec.out,rec);const nowMs=performance.now();if(isNew){comboStreak=(nowMs-lastDiscoveryAt<8500)?comboStreak+1:1;lastDiscoveryAt=nowMs}else if(nowMs-lastDiscoveryAt>8500){comboStreak=0}burst(mid.x,mid.y,newMs?68:isNew?44:22,materialOf(rec.out),isNew||newMs);if(!reducedMotion){flashes.push({x:mid.x,y:mid.y,r:newMs?135:isNew?95:64,alpha:.85,color:newMs?"#ffe37a":isNew?"#7cf5da":"#fff4cc"});waves.push({x:mid.x,y:mid.y,r:10,max:newMs?195:isNew?140:98,alpha:1,color:newMs?"#ffcf4d":"#2ed4b5"});if(isNew||newMs)waves.push({x:mid.x,y:mid.y,r:4,max:newMs?135:95,alpha:.95,color:"#ff9638"});}const praise=newMs?"🏆 时代钥匙点亮！":isNew?(comboStreak>=5?"👑 "+comboStreak+"连发现 · 造物大师！":comboStreak===4?"⚡ 4连发现 · 惊艳！":comboStreak===3?"🔥 3连发现 · 太赞了！":comboStreak===2?"🌟 2连发现 · 好棒！":"✨ 新发现 · +1！"):("✨ 合成「"+rec.out+"」");spawnFloater(mid.x,mid.y-34,praise,newMs?"#e67e00":isNew?(comboStreak>=3?"#e84a28":"#128f78"):"#3a668a","#ffffff",newMs?1.24:isNew?(comboStreak>=2?1.16:1.06):.94);shake.amp=reducedMotion?0:newMs?7.5:isNew?4.5:2.2;shake.t=0;SFX.merge(isNew,newMs);const born=createNode(rec.out,mid.x,mid.y,{birth:true,isNew,rare:rec.rare||ms});if(born&&isNew){born.sx=born.sy=.2;born.vsx=born.vsy=11.5}pulseHudCelebration(rec,isNew,comboStreak);if(isNew)flyToBook(mid.x,mid.y);if(newMs)showMilestone(rec);const fact=isNew?coldFact(rec.out):"";setLore((isNew?"新发现 · ":"合成 · ")+rec.out,rawA+" ＋ "+rawB+"："+rec.why+(fact?" 冷知识："+fact:""));if(activeHint&&rec.out===activeHint.out){clearHintPopup();leleSay("太棒啦，成功按提示合出「"+rec.out+"」啦")}else{leleSay(isNew?"哇，发现新造物「"+rec.out+"」啦":"成功合成「"+rec.out+"」")}if(isNew){guideForced=false;guideDismissed=true;updateGuide()}renderVault(rec.out);updateCount();checkEraProgress(rec.out);saveGame();return rec}
 function showMilestone(rec){const m=MILESTONES.find(x=>x.name===rec.out);$("msArt").textContent="";$("msArt").appendChild(makeIcon(rec.out,54));$("msKicker").textContent="时代钥匙 · "+(m?m.tier:"新时代");$("msName").textContent=rec.out;$("msDesc").textContent=rec.why;$("milestone").classList.add("show");clearTimeout(milestoneTimer);milestoneTimer=setTimeout(()=>$("milestone").classList.remove("show"),3400)}
-function spawnFloater(x,y,text,color,subColor,scale){if(reducedMotion)return;floaters.push({x,y,vy:-58,text,color:color||"#ff9a2e",subColor:subColor||"#ffffff",life:0,max:1.15,scale:scale||1})}
+function spawnFloater(x,y,text,color,subColor,scale){if(reducedMotion)return;const el=node("div","combo-floater",text);el.style.left=x+"px";el.style.top=y+"px";el.style.color=color||"#ff7a22";if(scale&&scale!==1)el.style.fontSize=Math.round(20*scale)+"px";board.appendChild(el);setTimeout(()=>el.remove(),1220)}
 function pulseHudCelebration(rec,isNew,streak){
  if(isNew){const bp=$("bookPlusOne");if(bp){bp.classList.remove("pop");void bp.offsetWidth;bp.classList.add("pop")}  const ep=$("eraProgressPill");if(ep){ep.classList.remove("hud-shimmer");void ep.offsetWidth;ep.classList.add("hud-shimmer")}  const lb=$("leleBuddyBtn");if(lb){lb.classList.remove("lele-cheer");void lb.offsetWidth;lb.classList.add("lele-cheer")}  const ban=$("discoveryBanner");if(ban&&!reducedMotion){$("discoveryBannerIc").textContent="";$("discoveryBannerIc").appendChild(makeIcon(rec.out,28));$("discoveryBannerTag").textContent=MILESTONE_SET.has(rec.out)?"时代钥匙点亮 · 图鉴 +1":"新发现 · 图鉴 +1";$("discoveryBannerName").textContent=rec.out;$("discoveryBannerCombo").textContent=streak>=2?(streak+"连发现"):"";ban.classList.add("show");clearTimeout(discBannerTimer);discBannerTimer=setTimeout(()=>ban.classList.remove("show"),2200)}}
 }
