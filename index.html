@@ -356,30 +356,38 @@ body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp")}body[d
 </style>
 
 <style id="v11-lele-sunlit-style">
-/* ===== V0.5.3《乐乐的万物合成台》：原比例高清乐乐美术 × 精细10分类 × 消消乐级连击正反馈 ===== */
+/* ===== V0.5.4《乐乐的万物合成台》：六时代双图平滑轮换 × 独立全屏难度选择场景 × 消消乐级连击反馈 ===== */
 :root{
   --ink:#162e46;--ink-soft:#3d566d;--ink-dim:#5c748a;
   --gold:#e8a331;--gold-hi:#fff6dc;--jade:#1f9d87;
   --display:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --serif:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
-  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.3");
+  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.4");
+  --scene-art-b:url("./assets/art/era-0-chaos-b.webp?v=0.5.4");
   --app-w:100vw;--app-h:100dvh;
 }
-body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.3")}
-body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.5.3")}
-body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.5.3")}
-body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.5.3")}
-body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.5.3")}
-body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.5.3")}
+body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-0-chaos-b.webp?v=0.5.4")}
+body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-1-civilization-b.webp?v=0.5.4")}
+body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-2-steam-b.webp?v=0.5.4")}
+body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-3-electric-b.webp?v=0.5.4")}
+body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-4-information-b.webp?v=0.5.4")}
+body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.5.4");--scene-art-b:url("./assets/art/era-5-space-b.webp?v=0.5.4")}
 
 html,body{background:#dbeeff;color:var(--ink)}
-/* 彻底去除白雾遮罩与提亮滤镜，直接展示原生明亮美术 */
+/* 双层时代背景柔和淡入淡出轮换，零白雾完整呈现两套乐乐时代全景 */
 body::before{
   background-image:var(--scene-art);
   background-position:center;background-size:cover;
   filter:none;opacity:1;
 }
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--scene-art-b);
+  background-position:center;background-size:cover;
+  opacity:0;transition:opacity 1.35s ease;
+}
+body[data-scene-slot="b"]::after{opacity:1}
 .lantern-glow{display:none}
 .desk-edge{background:linear-gradient(180deg,#e0ae5c,#b57c35 72%,#8c5b22);border-top:2px solid rgba(255,248,224,.75);box-shadow:0 -4px 14px rgba(56,34,10,.14)}
 
@@ -671,32 +679,43 @@ body.is-dragging .quick-board-tools .wood-btn span:last-child,
 }
 .quick-board-tools .wood-btn:hover{background:#fff4d4;border-color:#d18e24}
 
-/* ===== 难度分级切换胶囊（模式大厅 + 案台工具） ===== */
-.diff-switcher{
-  display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;
-  background:#f4ead4;border:1.5px solid #dfb15a;
-}
-.diff-pill{
-  min-height:30px;padding:0 12px;border:0;border-radius:999px;cursor:pointer;
-  background:transparent;color:#4a5e72;font-size:12px;font-weight:800;white-space:nowrap;
-  transition:background .18s,color .18s,box-shadow .18s;
-}
-.diff-pill.active{
-  background:linear-gradient(180deg,#ffe07b,#ec9d26);color:#2b1703;
-  box-shadow:0 2px 0 #b87314;
-}
-.diff-pill[data-diff="hard"].active{
-  background:linear-gradient(180deg,#7b65e0,#5742bf);color:#ffffff;
-  box-shadow:0 2px 0 #3f2d96;
-}
 .era-diff-badge.hard-badge{background:#ebe5ff;color:#4e36b5}
-.mode-diff-banner{
-  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  padding:6px 16px;background:rgba(255,253,247,.90);border-bottom:1.5px solid rgba(226,180,94,.55);
-  color:#2b435a;font-size:12.5px;font-weight:700;flex:none;
+
+/* ===== 独立全屏难度选择场景（选择完模式后进入，手游风双大图卡） ===== */
+#diffDlg.mode-launch{
+  position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+  margin:0;border:0;border-radius:0;overflow:hidden;
+  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.5.4") center/cover no-repeat;
+  box-shadow:none;
 }
-.mode-diff-banner strong{color:#15314d;font-weight:900}
-html.compact-landscape .mode-diff-banner{padding:3px 12px;font-size:11px}
+#diffDlg.mode-launch[open]{display:flex;flex-direction:column}
+#diffDlg.mode-launch::backdrop{background:transparent;backdrop-filter:none}
+.diff-cards{
+  width:min(860px,92vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;
+}
+.diff-card{
+  position:relative;display:flex;flex-direction:column;padding:0;border-radius:26px;overflow:hidden;
+  border:3px solid #ffffff;background:#fffdf8;text-align:left;cursor:pointer;
+  box-shadow:0 20px 46px rgba(20,40,64,.26);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease;
+}
+.diff-card:hover{
+  transform:translateY(-8px) scale(1.02);border-color:#f4b83f;
+  box-shadow:0 26px 54px rgba(20,40,64,.32),0 0 0 4px rgba(244,184,63,.38);
+}
+.diff-card.hard-card:hover{
+  border-color:#8b72f2;
+  box-shadow:0 26px 54px rgba(42,26,96,.34),0 0 0 4px rgba(139,114,242,.36);
+}
+.diff-card.active{border-color:#1f9d87;box-shadow:0 22px 46px rgba(20,104,88,.3),0 0 0 4px rgba(31,157,135,.32)}
+.diff-card .mode-art{aspect-ratio:16/10}
+.diff-card .mode-info{padding:18px 22px 22px}
+.diff-card strong{display:block;font-family:var(--display);font-size:26px;font-weight:900;color:#15314d}
+.diff-card span{display:block;margin-top:7px;font-size:14.5px;font-weight:700;color:#4a6177;line-height:1.5}
+.diff-card .mode-cta{margin-top:18px;height:44px;font-size:15.5px}
+.diff-card.hard-card .mode-cta{
+  background:linear-gradient(180deg,#8b74f0,#5e46c9);color:#ffffff;box-shadow:0 3px 0 #422ea1;
+}
 
 /* ===== 交互式分步新手引导（支持 跳过 / 上一步 / 下一步） ===== */
 .tour-layer{position:fixed;inset:0;z-index:96;pointer-events:auto}
@@ -852,7 +871,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 .era-gift strong{color:#15314d}
 
 /* ==================== 明亮原生开场主界面（内置 Canvas 播放，彻底杜绝 Edge 悬浮条与卡顿） ==================== */
-.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.5.3") center/cover no-repeat}
+.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.5.4") center/cover no-repeat}
 .entry-screen.intro-playing{background:#fffdf6!important;animation:none!important}
 .entry-screen.intro-playing .entry-shell{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)}
 .entry-screen:not(.intro-playing) .entry-shell{opacity:1;visibility:visible;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
@@ -915,7 +934,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 #subjectDlg.mode-launch{
   position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
   margin:0;border:0;border-radius:0;overflow:hidden;
-  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.5.3") center/cover no-repeat;
+  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.5.4") center/cover no-repeat;
   box-shadow:none;
 }
 #subjectDlg.mode-launch[open]{display:flex;flex-direction:column}
@@ -993,7 +1012,8 @@ html.force-landscape body{
   transform-origin:center center!important;
   overflow:hidden!important;
 }
-html.force-landscape #subjectDlg.mode-launch{
+html.force-landscape #subjectDlg.mode-launch,
+html.force-landscape #diffDlg.mode-launch{
   position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;margin:0!important;
   width:var(--app-w,100dvh)!important;max-width:none!important;
   height:var(--app-h,100vw)!important;max-height:none!important;
@@ -1102,6 +1122,13 @@ html.compact-landscape .mode-info{padding:8px 10px 10px!important}
 html.compact-landscape .mode-launch .subject-mode strong{font-size:15px!important}
 html.compact-landscape .mode-launch .subject-mode span{margin-top:3px!important;font-size:10.5px!important;line-height:1.3!important}
 html.compact-landscape .mode-cta{margin-top:8px!important;height:30px!important;font-size:12px!important}
+html.compact-landscape .diff-cards{width:min(680px,94%)!important;gap:14px!important}
+html.compact-landscape .diff-card{border-radius:16px!important;border-width:2px!important}
+html.compact-landscape .diff-card .mode-art{aspect-ratio:16/8!important}
+html.compact-landscape .diff-card .mode-info{padding:8px 12px 10px!important}
+html.compact-landscape .diff-card strong{font-size:17px!important}
+html.compact-landscape .diff-card span{margin-top:3px!important;font-size:11px!important;line-height:1.3!important}
+html.compact-landscape .diff-card .mode-cta{margin-top:8px!important;height:30px!important;font-size:12px!important}
 html.compact-landscape dialog:not(.mode-launch) .dlg-head{height:44px!important;padding:0 14px!important}
 html.compact-landscape dialog:not(.mode-launch) .dlg-head h2{font-size:16px!important}
 html.compact-landscape dialog:not(.mode-launch) .dlg-close{width:32px!important;height:32px!important;font-size:17px!important}
@@ -1139,7 +1166,7 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 <canvas id="deskCanvas" aria-hidden="true"></canvas>
 <div class="lantern-glow" aria-hidden="true"></div><div class="desk-edge" aria-hidden="true"></div>
 <header class="topbar">
-  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.3" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
+  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.4" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
   <div class="tool-group" aria-label="案台工具">
     <button type="button" class="wood-btn jade book-tool" id="bookBtn" title="万物图鉴" aria-label="万物图鉴"><span class="tool-symbol" aria-hidden="true">▦</span><span id="bookCount">4</span><em class="book-plus-one" id="bookPlusOne" aria-hidden="true">+1</em></button>
     <button type="button" class="wood-btn audio-btn icon-only" id="audioBtn" title="音效与背景音乐" aria-label="音效与背景音乐"></button>
@@ -1150,12 +1177,12 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="era-hud" id="eraHud"><button type="button" class="era-nav" id="eraRibbon" aria-label="当前篇章" title="点击查看时代长卷，左右滑动切换已解锁篇章"></button><button type="button" class="era-progress-pill" id="eraProgressPill" title="点击查看时代长卷"><div class="era-prog-top"><strong id="eraProgName">洪荒时代<em class="era-diff-badge" id="eraDiffBadge">轻松模式</em></strong><span id="eraProgCount">0 / 6</span></div><div class="era-prog-bar"><div class="era-prog-fill" id="eraProgFill"></div></div><div class="era-prog-tip" id="eraProgTip">自由碰撞探索，再发现 6 件新造物即可迈入下一时代</div></button></div>
   <div class="discovery-banner" id="discoveryBanner" aria-live="polite"><span class="discovery-banner-ic" id="discoveryBannerIc"></span><div class="discovery-banner-copy"><small id="discoveryBannerTag">新发现 · 图鉴 +1</small><strong id="discoveryBannerName"></strong></div><span class="discovery-banner-combo" id="discoveryBannerCombo"></span></div>
-  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
+  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
   <div class="guide hidden" id="guide" aria-hidden="true"><button type="button" class="guide-close" id="guideClose" aria-label="关闭提示">×</button><strong>两物相合，创造万物</strong><span></span><small class="guide-era" id="guideEra"></small></div>
   <div class="tour-layer" id="tourLayer" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
     <div class="tour-spotlight" id="tourSpotlight" aria-hidden="true"></div>
     <div class="tour-card" id="tourCard">
-      <div class="tour-head"><img src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"><div class="tour-head-copy"><span class="tour-step-tag" id="tourStepTag">引导 1 / 5</span><h3 id="tourTitle">欢迎来到万物合成台</h3></div></div>
+      <div class="tour-head"><img src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"><div class="tour-head-copy"><span class="tour-step-tag" id="tourStepTag">引导 1 / 5</span><h3 id="tourTitle">欢迎来到万物合成台</h3></div></div>
       <p class="tour-desc" id="tourDesc"></p>
       <div class="tour-actions"><button type="button" class="tour-skip" id="tourSkip">跳过引导</button><div class="tour-nav"><button type="button" class="secondary" id="tourPrev" hidden>上一步</button><button type="button" class="primary" id="tourNext">下一步</button></div></div>
     </div>
@@ -1165,7 +1192,7 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
       <button type="button" class="wood-btn" id="arrangeBtn" title="整理符石（拖动时自动展开）" aria-label="整理符石"><span class="tool-symbol" aria-hidden="true">◇</span><span>整理符石</span></button>
       <button type="button" class="wood-btn" id="clearBtn" title="清空案台（拖动时自动展开）" aria-label="清空案台，不影响图鉴"><span class="tool-symbol" aria-hidden="true">⌫</span><span>清空案台</span></button>
     </div>
-    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，把两枚符石叠在一起试试吧</div></div>
+    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，把两枚符石叠在一起试试吧</div></div>
   </div>
   <div id="boardLayer" aria-label="天工案台操作区"></div>
   <aside class="vault" id="vault" aria-label="中式多宝格元素库">
@@ -1188,9 +1215,10 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 
 <dialog id="bookDlg"><div class="dlg-head"><h2>万物演化图鉴</h2><button type="button" class="dlg-close" data-close="bookDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="book-tabs"><button type="button" class="wood-btn active" id="tabDisc">全部发现</button><button type="button" class="wood-btn" id="tabMs">时代钥匙</button></div><div class="book-grid" id="bookGrid"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="bookDlg">返回案台</button></div></dialog>
 <dialog id="resetDlg" aria-labelledby="resetTitle"><div class="dlg-head"><h2 id="resetTitle">重新开始？</h2><button type="button" class="dlg-close" data-close="resetDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">当前案台、已解锁图鉴和时代进度都会清空，且无法撤销。</p></div><div class="dlg-foot"><button type="button" class="secondary" id="cancelReset" data-close="resetDlg">继续游戏</button><button type="button" class="primary danger" id="confirmReset">清空并重新开始</button></div></dialog>
-<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><div class="diff-switcher" role="group" aria-label="选择游戏难度"><button type="button" class="diff-pill active" data-diff="easy" title="合成指定数量物品即可解锁下一时代">轻松探索</button><button type="button" class="diff-pill" data-diff="hard" title="必须合出隐藏时代钥匙才能解锁下一时代">密钥挑战</button></div><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="mode-diff-banner"><strong>当前难度说明：</strong><span id="modeDiffExplain">累计发现指定数量的新造物即可迈入下一时代（适合初次探索）</span></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><em class="mode-badge">自由创造</em><img src="./assets/art/card-free.webp?v=0.5.3" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math4.webp?v=0.5.3" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math5.webp?v=0.5.3" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math6.webp?v=0.5.3" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
-<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
-<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
+<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><img src="./assets/art/card-free.webp?v=0.5.4" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><img src="./assets/art/card-math4.webp?v=0.5.4" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><img src="./assets/art/card-math5.webp?v=0.5.4" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><img src="./assets/art/card-math6.webp?v=0.5.4" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
+<dialog id="diffDlg" class="mode-launch" aria-labelledby="diffTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="diffBackBtn">← 返回选模式</button><h2 id="diffTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐">选择探索难度</h2></div><div class="mode-head-right"></div></div><div class="dlg-body"><div class="diff-cards" id="diffCards"><button type="button" class="diff-card active" data-pick-diff="easy"><span class="mode-art"><img src="./assets/art/diff-easy.webp?v=0.5.4" alt="轻松探索"></span><span class="mode-info"><span><strong>轻松探索</strong><span>合成指定数量的新造物即可迈入下一时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="diff-card hard-card" data-pick-diff="hard"><span class="mode-art"><img src="./assets/art/diff-hard.webp?v=0.5.4" alt="密钥挑战"></span><span class="mode-info"><span><strong>密钥挑战</strong><span>合成隐藏时代钥匙方可开启未知新篇章</span></span><b class="mode-cta">开启挑战</b></span></button></div></div></dialog>
+<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
+<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
 <dialog id="reviewDlg" aria-labelledby="reviewTitle"><div class="dlg-head"><h2 id="reviewTitle">错题回顾 · 重新想一想</h2><button type="button" class="dlg-close" data-close="reviewDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">同一道题只收录一次。答对后会标记为已订正，不改变本轮答题统计。</p><div class="review-list" id="reviewList"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="reviewDlg">关闭回顾</button></div></dialog>
 <dialog id="moreDlg" class="more-dialog" aria-labelledby="moreTitle"><div class="dlg-head"><h2 id="moreTitle">案台工具</h2><button type="button" class="dlg-close" data-close="moreDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="more-actions">
 <button type="button" class="wood-btn" id="subjectBtn" title="自由探索 / 数学学科挑战" aria-label="选择自由探索或数学学科挑战"><span class="tool-symbol" aria-hidden="true">∑</span><span>选择玩法</span></button>
@@ -1202,19 +1230,19 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 <button type="button" class="wood-btn danger-tool" id="resetBtn" title="重新开始（需确认）" aria-label="重新开始，需要二次确认"><span class="tool-symbol" aria-hidden="true">↻</span><span>重新开始</span></button>
 </div></div></dialog>
 <section class="entry-screen intro-playing intro-loading" id="entryScreen" aria-labelledby="entryTitle">
-  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.5.3" alt="乐乐"><span id="introLoaderText">正在加载高清开场动画…</span><div class="intro-load-bar"><div class="intro-load-fill" id="introLoadFill"></div></div></div><canvas id="introCanvas" aria-label="乐乐的万物合成台开场动画画布"></canvas><video id="entryVideo" data-src="./assets/tiangong-time-travel.mp4?v=0.5.3" muted playsinline webkit-playsinline disablePictureInPicture disableRemotePlayback controlsList="nodownload noplaybackrate" preload="auto" aria-hidden="true"></video><div class="intro-play-bar" id="introPlayBar"><div class="intro-play-fill" id="introPlayFill"></div></div><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
+  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.5.4" alt="乐乐"><span id="introLoaderText">正在加载高清开场动画…</span><div class="intro-load-bar"><div class="intro-load-fill" id="introLoadFill"></div></div></div><canvas id="introCanvas" aria-label="乐乐的万物合成台开场动画画布"></canvas><video id="entryVideo" data-src="./assets/tiangong-time-travel.mp4?v=0.5.4" muted playsinline webkit-playsinline disablePictureInPicture disableRemotePlayback controlsList="nodownload noplaybackrate" preload="auto" aria-hidden="true"></video><div class="intro-play-bar" id="introPlayBar"><div class="intro-play-fill" id="introPlayFill"></div></div><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
   <div class="intro-controls" id="introControls"><button type="button" class="intro-pill" id="introMute" aria-label="切换开场动画声音">开启声音</button><button type="button" class="intro-pill skip-btn" id="introSkip" aria-label="跳过开场动画">跳过动画 ▸</button></div>
   <div class="entry-shell">
     <div class="entry-copy">
-      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.3" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
+      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.4" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
       <div class="entry-title-wrap"><h1 class="entry-title" id="entryTitle">乐乐的万物合成台</h1></div>
       <div class="entry-actions"><button type="button" class="primary" id="entryStart">开始探索</button></div>
       <div class="entry-save" id="entrySaveNote"></div>
     </div>
-    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.5.3</div>
+    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.5.4</div>
   </div>
 </section>
-<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.5.3</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>全景半透案台与六时代视听进化</strong><p>台面升级为通透微光边框，完整呈现六大时代乐乐全景画卷；每个时代拥有独立符石光环外观与专属风格背景音乐。</p></div><div class="update-item"><strong>双难度分级与分步新手引导</strong><p>新增「轻松探索（按发现数解锁）」与「密钥挑战（需合出隐藏钥匙）」两档难度并保留神秘感；左下整理/清空平时收起、拖动时自动展开；新增可跳过/上一步/下一步的分步引导。</p></div><div class="update-item"><strong>真随机 72 题库与即播开场动画</strong><p>四至六年级数学题库扩容至 72 题并启用不重复随机抽题池；优化开场动画加载与防卡顿机制。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
+<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.5.4</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>全景半透案台与六时代视听进化</strong><p>台面升级为通透微光边框，完整呈现六大时代乐乐全景画卷；每个时代拥有独立符石光环外观与专属风格背景音乐。</p></div><div class="update-item"><strong>双难度分级与分步新手引导</strong><p>新增「轻松探索（按发现数解锁）」与「密钥挑战（需合出隐藏钥匙）」两档难度并保留神秘感；左下整理/清空平时收起、拖动时自动展开；新增可跳过/上一步/下一步的分步引导。</p></div><div class="update-item"><strong>真随机 72 题库与即播开场动画</strong><p>四至六年级数学题库扩容至 72 题并启用不重复随机抽题池；优化开场动画加载与防卡顿机制。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
 <dialog id="saveDlg" aria-labelledby="saveTitle"><div class="dlg-head"><h2 id="saveTitle">本机存档</h2><button type="button" class="dlg-close" data-close="saveDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="save-status" id="saveStatus">进度会自动保存在当前浏览器中。</div><p class="save-detail">保存内容包括已解锁图鉴、时代篇章、案台符石、学科模式、答题与错题记录。接口密钥不会写入本机存档；清除浏览器站点数据会删除进度。</p></div><div class="dlg-foot"><button type="button" class="secondary" data-close="saveDlg">返回案台</button><button type="button" class="primary" id="saveNowBtn">立即保存</button></div></dialog>
 <script>
 (function(){
@@ -1741,19 +1769,23 @@ function texFor(name,mat){
 function giftRec(name){return{a:"时代赠予",b:"新时代基石",out:name,why:"进入新时代时赠予的基础元素，可在多宝格直接取用。",rare:false,source:"gift"}}
 function setEraTheme(){const era=ERAS[eraIndex];document.documentElement.style.setProperty("--era-color",era.color);document.documentElement.style.setProperty("--era-glow",era.glow);document.body.dataset.era=era.id;document.body.dataset.eraIndex=String(eraIndex)}
 function renderEraRibbon(){const btn=$("eraRibbon");if(!btn)return;const era=ERAS[eraIndex];btn.textContent="";btn.dataset.era=eraIndex;btn.appendChild(makeIcon("时代_"+era.id,36));btn.setAttribute("aria-label","当前篇章："+era.name+(maxEraIndex>0?"。左右滑动切换已解锁篇章":""));btn.title=era.name+(maxEraIndex>0?" · 左右滑动翻页":" · 点击查看时代长卷");setEraTheme();updateEraProgressHUD()}
-function switchEra(i){if(i<0||i>maxEraIndex||i===eraIndex)return;eraIndex=i;renderEraRibbon();syncEraMusic();leleSay("已切回「"+ERAS[i].name+"」，看看专属符石和音乐吧");if($("eraDlg").open)renderEraTimeline();setLore("回到 · "+ERAS[i].name,ERAS[i].tag+"。工作台已切回这一篇章，已解锁符石全部保留。"+eraFun(i));eraRewind();toast("已回到 "+ERAS[i].name);updateGuide();saveGame()}
+function switchEra(i){if(i<0||i>maxEraIndex||i===eraIndex)return;eraIndex=i;renderEraRibbon();syncEraMusic();resetEraSceneCarousel();leleSay("已切回「"+ERAS[i].name+"」，看看专属符石和音乐吧");if($("eraDlg").open)renderEraTimeline();setLore("回到 · "+ERAS[i].name,ERAS[i].tag+"。工作台已切回这一篇章，已解锁符石全部保留。"+eraFun(i));eraRewind();toast("已回到 "+ERAS[i].name);updateGuide();saveGame()}
 function stepEra(delta){const next=clamp(eraIndex+delta,0,maxEraIndex);if(next!==eraIndex)switchEra(next)}
 function bindEraNavigator(){const btn=$("eraRibbon");let start=null,swiped=false;btn.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};swiped=false;try{btn.setPointerCapture(e.pointerId)}catch(_){}});btn.addEventListener("pointerup",e=>{if(!start||e.pointerId!==start.id)return;const rdx=e.clientX-start.x,rdy=e.clientY-start.y,dx=isForceLandscape()?rdy:rdx,dy=isForceLandscape()?-rdx:rdy;start=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;stepEra(dx<0?1:-1);setTimeout(()=>swiped=false,80)}else openEraDlg()});btn.addEventListener("pointercancel",()=>start=null);btn.addEventListener("click",e=>{if(swiped&&e.detail!==0){e.preventDefault();return}if(e.detail===0)openEraDlg()});btn.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();stepEra(-1)}else if(e.key==="ArrowRight"){e.preventDefault();stepEra(1)}})}
 
 function eraRewind(){[5,3,2,0].forEach((n,i)=>{note(SCALE[n],i*.075,.38,.05,"triangle");note(SCALE[n]*1.5,i*.075+.02,.28,.025,"sine")})}
 function openEraDlg(){renderEraTimeline();if(!$("eraDlg").open)$("eraDlg").showModal()}
-function syncDifficultyUI(){const isHard=gameDifficulty==="hard";document.querySelectorAll("[data-diff]").forEach(b=>b.classList.toggle("active",b.dataset.diff===gameDifficulty));if($("diffToggleLabel"))$("diffToggleLabel").textContent=isHard?"难度：密钥挑战":"难度：轻松探索";if($("modeDiffExplain"))$("modeDiffExplain").textContent=isHard?"必须合出隐藏的时代钥匙才能解锁下一时代（保留神秘感，更具挑战）":"累计发现指定数量的新造物即可迈入下一时代（适合初次探索）";updateEraProgressHUD();if($("eraDlg").open)renderEraTimeline();}
+function syncDifficultyUI(){const isHard=gameDifficulty==="hard";document.querySelectorAll("[data-pick-diff]").forEach(b=>b.classList.toggle("active",b.dataset.pickDiff===gameDifficulty));if($("diffToggleLabel"))$("diffToggleLabel").textContent=isHard?"难度：密钥挑战":"难度：轻松探索";updateEraProgressHUD();if($("eraDlg").open)renderEraTimeline();}
+let eraSceneSlot="a",eraSceneTimer=null,eraDiscTicks=0;
+function setEraSceneSlot(slot){eraSceneSlot=slot==="b"?"b":"a";document.body.dataset.sceneSlot=eraSceneSlot}
+function toggleEraSceneSlot(){setEraSceneSlot(eraSceneSlot==="a"?"b":"a")}
+function resetEraSceneCarousel(){setEraSceneSlot("a");eraDiscTicks=0;clearInterval(eraSceneTimer);eraSceneTimer=setInterval(()=>{if(!reducedMotion&&$("entryScreen").classList.contains("hidden")&&!document.hidden)toggleEraSceneSlot()},18000)}
 function setDifficulty(mode){gameDifficulty=mode==="hard"?"hard":"easy";syncDifficultyUI();toast(gameDifficulty==="hard"?"已切换高难度：需合出隐藏时代钥匙解锁":"已切换低难度：发现指定数量造物即可解锁");saveGame()}
 function updateEraProgressHUD(){const nameEl=$("eraProgName"),cntEl=$("eraProgCount"),fillEl=$("eraProgFill"),tipEl=$("eraProgTip");if(!nameEl)return;const cur=ERAS[eraIndex]||ERAS[0],isHard=gameDifficulty==="hard";nameEl.textContent="";nameEl.append(document.createTextNode(cur.name));const db=node("em","era-diff-badge"+(isHard?" hard-badge":""),isHard?"密钥挑战":"轻松模式");nameEl.appendChild(db);if(maxEraIndex+1>=ERAS.length){cntEl.textContent="全部解锁";fillEl.style.width="100%";tipEl.textContent="已解锁全部时代，可自由切换与创造";return}const nxt=ERAS[maxEraIndex+1],prevMin=(ERAS[maxEraIndex]&&ERAS[maxEraIndex].minDisc)||0,need=Math.max(1,nxt.minDisc-prevMin);const have=clamp(discovered.size-prevMin,0,need),pct=Math.round(have/need*100);if(isHard){cntEl.textContent="寻找钥匙";fillEl.style.width=Math.min(82,Math.max(10,Math.round(pct*.75)))+"%";tipEl.textContent="高难度：合出隐藏钥匙解锁下一时代";return}cntEl.textContent=have+" / "+need;fillEl.style.width=pct+"%";const left=Math.max(0,need-have);tipEl.textContent="再发现 "+left+" 件新造物即可进入下一时代";}
 function renderEraTimeline(){const box=$("eraTimeline");if(!box)return;box.textContent="";for(let i=0;i<=maxEraIndex;i++){const era=ERAS[i],row=node("div","era-row"+(i===eraIndex?" current":""));const num=node("div","era-row-num",String(i+1)),body=node("div","era-row-body"),head=node("div","era-row-head");head.append(node("span","era-row-name",era.name),node("span","era-row-state",i===eraIndex?"当前篇章":"已开启"));body.appendChild(head);body.appendChild(node("div","era-row-tag",era.tag));body.appendChild(node("div","era-row-desc",era.desc));if(i>0&&era.gifts.length){const gl=node("div","era-row-gifts");era.gifts.forEach(g=>{const mini=node("span","era-mini");mini.appendChild(makeIcon(g,22));mini.appendChild(node("span","",g));gl.appendChild(mini)});body.appendChild(gl)}if(i!==eraIndex){const back=node("button","era-return","回到此篇章");back.type="button";back.addEventListener("click",()=>{switchEra(i);$("eraDlg").close()});body.appendChild(back)}row.append(num,body);box.appendChild(row)}if(maxEraIndex+1<ERAS.length){const nxt=ERAS[maxEraIndex+1],prevMin=(ERAS[maxEraIndex]&&ERAS[maxEraIndex].minDisc)||0,need=Math.max(1,nxt.minDisc-prevMin),have=clamp(discovered.size-prevMin,0,need),left=Math.max(0,need-have);const nb=node("div","era-next-box");if(gameDifficulty==="hard"){nb.appendChild(node("strong","","下一时代：等待神秘钥匙解锁"));nb.appendChild(node("p","","当前为「密钥挑战」高难度，只有合成隐藏的时代钥匙才会开启新篇章。"));}else{nb.appendChild(node("strong","","下一时代进度："+have+" / "+need));nb.appendChild(node("p","","当前为「轻松探索」模式，再合成 "+left+" 件新造物即可解锁未知新篇章。"));const bar=node("div","era-prog-bar"),fill=node("div","era-prog-fill");fill.style.width=Math.round(have/need*100)+"%";bar.appendChild(fill);nb.appendChild(bar)}box.appendChild(nb)}}
 
 function grantEraGifts(era){const added=[];era.gifts.forEach(g=>{if(!unlocked.has(g)){unlocked.set(g,{name:g,rare:false,order:++unlockSeq});added.push(g)}if(!discovered.has(g))discovered.set(g,giftRec(g))});return added}
-function checkEraProgress(preferredHit){let advanced=false,lastHit="";while(maxEraIndex+1<ERAS.length){const next=ERAS[maxEraIndex+1];let hit=next.trigger.includes(preferredHit)&&unlocked.has(preferredHit)?preferredHit:next.trigger.find(t=>unlocked.has(t));if(!hit&&gameDifficulty==="easy"&&next.minDisc&&discovered.size>=next.minDisc)hit=preferredHit||("累计发现 "+discovered.size+" 件");if(!hit)break;maxEraIndex++;eraIndex=maxEraIndex;const added=grantEraGifts(next);eraQueue.push({era:next,index:maxEraIndex,hit,added});lastHit=hit;advanced=true}updateEraProgressHUD();if(advanced){renderEraRibbon();syncEraMusic();renderVault();updateCount();const last=eraQueue[eraQueue.length-1];setLore("时代跃迁 · "+last.era.name,"「"+lastHit+"」让案台迈入"+last.era.name+"。"+(last.added.length?"新时代赠予："+last.added.join("、")+"，已放入多宝格。":"")+last.era.desc);eraChime();leleSay("太厉害啦，迈入「"+last.era.name+"」");scheduleEraOverlay()}return advanced}
+function checkEraProgress(preferredHit){let advanced=false,lastHit="";while(maxEraIndex+1<ERAS.length){const next=ERAS[maxEraIndex+1];let hit=next.trigger.includes(preferredHit)&&unlocked.has(preferredHit)?preferredHit:next.trigger.find(t=>unlocked.has(t));if(!hit&&gameDifficulty==="easy"&&next.minDisc&&discovered.size>=next.minDisc)hit=preferredHit||("累计发现 "+discovered.size+" 件");if(!hit)break;maxEraIndex++;eraIndex=maxEraIndex;const added=grantEraGifts(next);eraQueue.push({era:next,index:maxEraIndex,hit,added});lastHit=hit;advanced=true}updateEraProgressHUD();if(advanced){renderEraRibbon();syncEraMusic();resetEraSceneCarousel();renderVault();updateCount();const last=eraQueue[eraQueue.length-1];setLore("时代跃迁 · "+last.era.name,"「"+lastHit+"」让案台迈入"+last.era.name+"。"+(last.added.length?"新时代赠予："+last.added.join("、")+"，已放入多宝格。":"")+last.era.desc);eraChime();leleSay("太厉害啦，迈入「"+last.era.name+"」");scheduleEraOverlay()}return advanced}
 
 function eraChime(){[0,2,3,5,7].forEach((n,i)=>{note(SCALE[n],i*.085,.6,.055,"triangle");note(SCALE[n]*.5,i*.085,.7,.032,"sine")})}
 function scheduleEraOverlay(){if(eraOpen||eraTimer||!eraQueue.length)return;eraTimer=setTimeout(()=>{eraTimer=null;if(eraQueue.length&&!eraOpen)showEraOverlayFor(eraQueue[0])},620)}
@@ -1768,7 +1800,7 @@ async function performFusion(a,b){
  if(!rec){a.locked=b.locked=false;const ang=Math.atan2(b.y-a.y,b.x-a.x)||0;a.tx=clamp(a.x-Math.cos(ang)*90,55,W-55);a.ty=clamp(a.y-Math.sin(ang)*75,65,H-55);b.tx=clamp(b.x+Math.cos(ang)*90,55,W-55);b.ty=clamp(b.y+Math.sin(ang)*75,65,H-55);a.sx=b.sx=.8;a.sy=b.sy=1.18;SFX.bounce();if(eraLocked){setLore("尚未解锁对应时代",rawA+" ＋ "+rawB+" 属于更高时代的造物，继续探索推进时代后再来试试吧。");leleSay("这个组合属于更高时代，先推进时代再解锁吧");toast("需推进到更高时代才能合成");}else{setLore("没有直接变化",rawA+" ＋ "+rawB+" 已弹开。"+bounceFact(rawA,rawB));leleSay("这两样暂时没反应，点我拿灵感提示吧");}fusionFailures++;const failLimit=(ERAS[maxEraIndex]&&ERAS[maxEraIndex].failTip)||3;if(fusionFailures>=failLimit){fusionFailures=0;setTimeout(()=>{hint(true)},240)}return null}
  fusionFailures=0;removeNode(a);removeNode(b);const pending={rec,rawA,rawB,mid,isNew:!unlocked.has(rec.out)};if(subjectMode){if(pending.isNew){beginSubjectActivation(pending);return rec}const count=(repeatFusionCounts[rec.out]||0)+1;repeatFusionCounts[rec.out]=count;if(count%3===0){beginSubjectActivation(pending);return rec}const done=finalizeFusion(pending);toast("重复合成 · 复习进度 "+(count%3)+"/3");return done}return finalizeFusion(pending)
 }
-function finalizeFusion(pending){const{rec,rawA,rawB,mid,isNew}=pending,ms=MILESTONE_SET.has(rec.out),newMs=ms&&!discovered.has(rec.out);if(isNew)unlocked.set(rec.out,{name:rec.out,rare:rec.rare||ms,order:++unlockSeq});discovered.set(rec.out,rec);const nowMs=performance.now();if(isNew){comboStreak=(nowMs-lastDiscoveryAt<8500)?comboStreak+1:1;lastDiscoveryAt=nowMs}else if(nowMs-lastDiscoveryAt>8500){comboStreak=0}burst(mid.x,mid.y,newMs?68:isNew?44:22,materialOf(rec.out),isNew||newMs);if(!reducedMotion){flashes.push({x:mid.x,y:mid.y,r:newMs?135:isNew?95:64,alpha:.85,color:newMs?"#ffe37a":isNew?"#7cf5da":"#fff4cc"});waves.push({x:mid.x,y:mid.y,r:10,max:newMs?195:isNew?140:98,alpha:1,color:newMs?"#ffcf4d":"#2ed4b5"});if(isNew||newMs)waves.push({x:mid.x,y:mid.y,r:4,max:newMs?135:95,alpha:.95,color:"#ff9638"});}const praise=newMs?"🏆 时代钥匙点亮！":isNew?(comboStreak>=5?"👑 "+comboStreak+"连发现 · 造物大师！":comboStreak===4?"⚡ 4连发现 · 惊艳！":comboStreak===3?"🔥 3连发现 · 太赞了！":comboStreak===2?"🌟 2连发现 · 好棒！":"✨ 新发现 · +1！"):("✨ 合成「"+rec.out+"」");spawnFloater(mid.x,mid.y-34,praise,newMs?"#e67e00":isNew?(comboStreak>=3?"#e84a28":"#128f78"):"#3a668a","#ffffff",newMs?1.24:isNew?(comboStreak>=2?1.16:1.06):.94);shake.amp=reducedMotion?0:newMs?7.5:isNew?4.5:2.2;shake.t=0;SFX.merge(isNew,newMs);const born=createNode(rec.out,mid.x,mid.y,{birth:true,isNew,rare:rec.rare||ms});if(born&&isNew){born.sx=born.sy=.2;born.vsx=born.vsy=11.5}pulseHudCelebration(rec,isNew,comboStreak);if(isNew)flyToBook(mid.x,mid.y);if(newMs)showMilestone(rec);const fact=isNew?coldFact(rec.out):"";setLore((isNew?"新发现 · ":"合成 · ")+rec.out,rawA+" ＋ "+rawB+"："+rec.why+(fact?" 冷知识："+fact:""));if(activeHint&&rec.out===activeHint.out){clearHintPopup();leleSay("太棒啦，成功按提示合出「"+rec.out+"」啦")}else{leleSay(isNew?"哇，发现新造物「"+rec.out+"」啦":"成功合成「"+rec.out+"」")}if(isNew){guideForced=false;guideDismissed=true;updateGuide()}renderVault(rec.out);updateCount();checkEraProgress(rec.out);saveGame();return rec}
+function finalizeFusion(pending){const{rec,rawA,rawB,mid,isNew}=pending,ms=MILESTONE_SET.has(rec.out),newMs=ms&&!discovered.has(rec.out);if(isNew)unlocked.set(rec.out,{name:rec.out,rare:rec.rare||ms,order:++unlockSeq});discovered.set(rec.out,rec);const nowMs=performance.now();if(isNew){comboStreak=(nowMs-lastDiscoveryAt<8500)?comboStreak+1:1;lastDiscoveryAt=nowMs}else if(nowMs-lastDiscoveryAt>8500){comboStreak=0}burst(mid.x,mid.y,newMs?68:isNew?44:22,materialOf(rec.out),isNew||newMs);if(!reducedMotion){flashes.push({x:mid.x,y:mid.y,r:newMs?135:isNew?95:64,alpha:.85,color:newMs?"#ffe37a":isNew?"#7cf5da":"#fff4cc"});waves.push({x:mid.x,y:mid.y,r:10,max:newMs?195:isNew?140:98,alpha:1,color:newMs?"#ffcf4d":"#2ed4b5"});if(isNew||newMs)waves.push({x:mid.x,y:mid.y,r:4,max:newMs?135:95,alpha:.95,color:"#ff9638"});}const praise=newMs?"🏆 时代钥匙点亮！":isNew?(comboStreak>=5?"👑 "+comboStreak+"连发现 · 造物大师！":comboStreak===4?"⚡ 4连发现 · 惊艳！":comboStreak===3?"🔥 3连发现 · 太赞了！":comboStreak===2?"🌟 2连发现 · 好棒！":"✨ 新发现 · +1！"):("✨ 合成「"+rec.out+"」");spawnFloater(mid.x,mid.y-34,praise,newMs?"#e67e00":isNew?(comboStreak>=3?"#e84a28":"#128f78"):"#3a668a","#ffffff",newMs?1.24:isNew?(comboStreak>=2?1.16:1.06):.94);shake.amp=reducedMotion?0:newMs?7.5:isNew?4.5:2.2;shake.t=0;SFX.merge(isNew,newMs);const born=createNode(rec.out,mid.x,mid.y,{birth:true,isNew,rare:rec.rare||ms});if(born&&isNew){born.sx=born.sy=.2;born.vsx=born.vsy=11.5}pulseHudCelebration(rec,isNew,comboStreak);if(isNew){eraDiscTicks++;if(eraDiscTicks%3===0)toggleEraSceneSlot()}if(isNew)flyToBook(mid.x,mid.y);if(newMs)showMilestone(rec);const fact=isNew?coldFact(rec.out):"";setLore((isNew?"新发现 · ":"合成 · ")+rec.out,rawA+" ＋ "+rawB+"："+rec.why+(fact?" 冷知识："+fact:""));if(activeHint&&rec.out===activeHint.out){clearHintPopup();leleSay("太棒啦，成功按提示合出「"+rec.out+"」啦")}else{leleSay(isNew?"哇，发现新造物「"+rec.out+"」啦":"成功合成「"+rec.out+"」")}if(isNew){guideForced=false;guideDismissed=true;updateGuide()}renderVault(rec.out);updateCount();checkEraProgress(rec.out);saveGame();return rec}
 function showMilestone(rec){const m=MILESTONES.find(x=>x.name===rec.out);$("msArt").textContent="";$("msArt").appendChild(makeIcon(rec.out,54));$("msKicker").textContent="时代钥匙 · "+(m?m.tier:"新时代");$("msName").textContent=rec.out;$("msDesc").textContent=rec.why;$("milestone").classList.add("show");clearTimeout(milestoneTimer);milestoneTimer=setTimeout(()=>$("milestone").classList.remove("show"),3400)}
 function spawnFloater(x,y,text,color,subColor,scale){if(reducedMotion)return;const el=node("div","combo-floater",text);el.style.left=x+"px";el.style.top=y+"px";el.style.color=color||"#ff7a22";if(scale&&scale!==1)el.style.fontSize=Math.round(20*scale)+"px";board.appendChild(el);setTimeout(()=>el.remove(),1220)}
 function pulseHudCelebration(rec,isNew,streak){
@@ -1938,13 +1970,13 @@ function openWrongReview(){if($("subjectDlg").open)$("subjectDlg").close();rende
 $("reviewOpenBtn").addEventListener("click",openWrongReview);
 $("motionBtn").addEventListener("click",()=>{reducedMotion=!reducedMotion;try{localStorage.setItem("tiangong_reduce_motion",reducedMotion?"1":"0")}catch{}syncMotionUI();saveGame()});
 $("subjectBtn").addEventListener("click",()=>{syncSubjectModeUI();$("subjectDlg").showModal()});
-document.querySelectorAll("[data-subject-mode]").forEach(b=>b.addEventListener("click",()=>selectSubjectMode(false)));
-document.querySelectorAll("[data-subject-grade]").forEach(b=>b.addEventListener("click",()=>selectSubjectMode(true,Number(b.dataset.subjectGrade))));
+document.querySelectorAll("[data-subject-mode]").forEach(b=>b.addEventListener("click",()=>openDiffScene(false)));
+document.querySelectorAll("[data-subject-grade]").forEach(b=>b.addEventListener("click",()=>openDiffScene(true,Number(b.dataset.subjectGrade))));
 $("mathGuide").addEventListener("click",showMathGuide);$("mathGuidedDone").addEventListener("click",()=>completeSubjectChallenge(true));
 $("mathDlg").addEventListener("cancel",e=>e.preventDefault());$("summaryDlg").addEventListener("cancel",e=>e.preventDefault());
 $("summaryContinue").addEventListener("click",()=>{summaryOpen=false;$("summaryDlg").close();setLore("继续探索","新造物答题激活；同一种造物每重复合成 3 次，出现一次短复习。")});
 /* ===== V0.8：时代趣味、冷知识、本机存档与品牌入场 ===== */
-const GAME_VERSION="0.5.3",SAVE_KEY="tiangong_local_save_v1";
+const GAME_VERSION="0.5.4",SAVE_KEY="tiangong_local_save_v1";
 const ERA_FUN=[
  "洪荒小剧场：水、火、土、风还不会自己写历史，它们正等你的第一次组合。",
  "文明小剧场：一块砖很普通，许多砖按秩序砌起来，就能围住一座城。",
@@ -1995,7 +2027,10 @@ if($("tourNext"))$("tourNext").addEventListener("click",()=>{if(tourIdx+1<TOUR_S
 window.addEventListener("keydown",e=>{if(!tourOpen)return;if(e.key==="Escape"){e.preventDefault();closeTour(true)}else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();$("tourNext").click()}else if(e.key==="ArrowLeft"&&tourIdx>0){e.preventDefault();$("tourPrev").click()}});
 if($("tourReplayBtn"))$("tourReplayBtn").addEventListener("click",()=>setTimeout(()=>startTour(true),120));
 if($("diffToggleBtn"))$("diffToggleBtn").addEventListener("click",()=>setDifficulty(gameDifficulty==="easy"?"hard":"easy"));
-document.querySelectorAll("[data-diff]").forEach(b=>b.addEventListener("click",()=>setDifficulty(b.dataset.diff)));
+let pendingModePick=null;
+function openDiffScene(on,grade){pendingModePick={on:Boolean(on),grade:grade?Number(grade):null};if($("subjectDlg").open)$("subjectDlg").close();syncDifficultyUI();if(!$("diffDlg").open)$("diffDlg").showModal()}
+if($("diffBackBtn"))$("diffBackBtn").addEventListener("click",()=>{if($("diffDlg").open)$("diffDlg").close();if(!$("subjectDlg").open)$("subjectDlg").showModal()});
+document.querySelectorAll("[data-pick-diff]").forEach(b=>b.addEventListener("click",()=>{gameDifficulty=b.dataset.pickDiff==="hard"?"hard":"easy";syncDifficultyUI();if($("diffDlg").open)$("diffDlg").close();const p=pendingModePick||{on:subjectMode,grade:subjectGrade};pendingModePick=null;selectSubjectMode(p.on,p.grade);resetEraSceneCarousel()}));
 function leleSay(msg){const el=$("leleSpeech");if(!el)return;el.textContent=msg;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
 function updateEntryUI(){const has=Boolean(availableSave);$("entryStart").textContent=has?"继续探索":"开始探索";$("entrySaveNote").textContent=has?"已有存档："+availableSave.unlocked.length+" 件造物 · "+(Number(availableSave.maxEraIndex)+1)+" 个时代":"";$("entryVersion").textContent="乐乐的万物合成台 · V"+GAME_VERSION}
 function enterGame(openModes){modeOpenedFromEntry=Boolean(openModes);$("entryScreen").classList.add("hidden");const v=$("entryVideo");if(v)v.pause();if(soundEnabled&&entryMusicWanted)startMusic(musicAutoEra?eraIndex:musicTrack);if(pendingActivation&&currentQuestion){renderMathChallenge();if(!$("mathDlg").open)$("mathDlg").showModal()}else if(openModes){syncSubjectModeUI();syncDifficultyUI();if(!$("subjectDlg").open)$("subjectDlg").showModal()}else{startTour(false)}saveGame()}
@@ -2024,9 +2059,9 @@ if(introMute)introMute.addEventListener("click",()=>{entryVideo.muted=!entryVide
 if(entryReplay)entryReplay.addEventListener("click",()=>startIntro(true));
 document.addEventListener("keydown",e=>{if($("entryScreen").classList.contains("intro-playing")&&(e.key==="Escape"||e.key===" "||e.key==="Enter")){e.preventDefault();finishIntro()}});
 window.addEventListener("pagehide",()=>writeLocalSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)writeLocalSave()});
-window.__SYNTH_TEST__={getHint:()=>hint(false),getActiveHint:()=>activeHint?{...activeHint}:null,iconKey,itemEraOf,itemCatOf,canCraftInEra,checkVersionUpdatePopup,isForceLandscape,isCompactLandscape,syncOrientationMode,toBoardPos,getDifficulty:()=>gameDifficulty,setDifficulty,startTour,closeTour,getTourState:()=>({open:tourOpen,step:tourIdx,total:TOUR_STEPS.length}),getComboStreak:()=>comboStreak,getRepeatCounts:()=>({...repeatFusionCounts}),getReviewQuestions:()=>getReviewQuestions().map(q=>q.id),openWrongReview,answerReview:(id,choice)=>{const q=MATH_BANK.find(x=>x.id===id);if(!q)return false;if(choice===q.answer){const s=subjectStats[subjectGrade];if(!s.resolved.includes(id))s.resolved.push(id);renderWrongReview();return true}return false},getMotionState:()=>reducedMotion,getSubjectState:()=>({enabled:subjectMode,grade:subjectGrade,pending:pendingActivation?pendingActivation.rec.out:null,question:currentQuestion?{id:currentQuestion.id,answer:currentQuestion.answer,choices:currentQuestion.choices.slice(),topic:currentQuestion.topic,level:currentQuestion.level}:null,wrong:questionWrong,summaryOpen,stats:JSON.parse(JSON.stringify(subjectStats))}),getMathBank:()=>MATH_BANK.map(q=>({...q,choices:q.choices.slice()})),validateMathBank,selectSubjectMode:(on,g)=>selectSubjectMode(on,g),answerSubject:value=>answerMath(value),guideSubject:()=>showMathGuide(),completeGuided:()=>completeSubjectChallenge(true),continueSummary:()=>{if(summaryOpen){summaryOpen=false;$("summaryDlg").close()}},getRecipeCount:()=>RECIPES.length,getIndexedRecipeCount:()=>RECIPE_MAP.size,getSynonymCount:()=>Object.keys(SYNONYMS).length,getIconCount:()=>ICON_KEYS.length,getMilestoneCount:()=>MILESTONES.length,testCombine:(a,b)=>lookupOfflineRecipe(a,b),loadCustom:arr=>loadPack("custom",arr),loadPack:k=>loadPack(k),getUnlocked:()=>Array.from(unlocked.keys()),getBoardCount:()=>nodes.length,getNodes:()=>nodes.map(n=>({name:n.name,x:n.x,y:n.y})),playPair:(a,b)=>playPair(a,b),arrange,clear:()=>clearBoard(true),normalizeAiResult,getMaterials:()=>Array.from(document.querySelectorAll(".token")).map(n=>n.className),getDiscovered:()=>Array.from(discovered.keys()),getAiState:()=>({enabled:aiConfig.enabled,stored:sessionStorage.getItem(AI_KEY)}),getEraCount:()=>ERAS.length,getEraIndex:()=>eraIndex,getMaxEraIndex:()=>maxEraIndex,getEraQueue:()=>eraQueue.map(x=>({name:x.era.name,hit:x.hit,added:x.added})),getEraInfo:()=>ERAS.map((e,i)=>({name:e.name,index:i,current:i===eraIndex,unlocked:i<=maxEraIndex,trigger:e.trigger,gifts:e.gifts})),getGiftRecords:()=>Array.from(discovered.values()).filter(r=>r.source==="gift").map(r=>r.out),isEraOpen:()=>eraOpen,nextEraOverlay:()=>nextEraOverlay(),openEraDlg:()=>openEraDlg(),switchEra:i=>switchEra(i),getGuideState:()=>({dismissed:guideDismissed,forced:guideForced,hidden:$("guide").classList.contains("hidden")}),getMusicState:()=>({playing:musicPlaying,track:MUSIC_TRACKS[musicTrack].name,trackIndex:musicTrack,trackCount:MUSIC_TRACKS.length,autoEra:musicAutoEra,step:musicStep,timer:Boolean(musicTimer),gain:musicGain?musicGain.gain.value:0}),chooseMathQuestion:(isNew)=>chooseMathQuestion(isNew),getSfxState:()=>soundEnabled,startMusic:i=>startMusic(i),stopMusic:()=>stopMusic(),primeEraTest:(stage,names)=>{loadPack("elements");for(let i=1;i<stage;i++)grantEraGifts(ERAS[i]);eraIndex=maxEraIndex=stage-1;(names||[]).forEach(name=>{if(!unlocked.has(name))unlocked.set(name,{name,rare:false,order:++unlockSeq})});eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");renderEraRibbon();renderVault();updateCount()}};
+window.__SYNTH_TEST__={getHint:()=>hint(false),getActiveHint:()=>activeHint?{...activeHint}:null,iconKey,itemEraOf,itemCatOf,canCraftInEra,checkVersionUpdatePopup,isForceLandscape,isCompactLandscape,syncOrientationMode,toBoardPos,getDifficulty:()=>gameDifficulty,setDifficulty,startTour,closeTour,getTourState:()=>({open:tourOpen,step:tourIdx,total:TOUR_STEPS.length}),getComboStreak:()=>comboStreak,getEraSceneSlot:()=>eraSceneSlot,toggleEraSceneSlot,openDiffScene,getRepeatCounts:()=>({...repeatFusionCounts}),getReviewQuestions:()=>getReviewQuestions().map(q=>q.id),openWrongReview,answerReview:(id,choice)=>{const q=MATH_BANK.find(x=>x.id===id);if(!q)return false;if(choice===q.answer){const s=subjectStats[subjectGrade];if(!s.resolved.includes(id))s.resolved.push(id);renderWrongReview();return true}return false},getMotionState:()=>reducedMotion,getSubjectState:()=>({enabled:subjectMode,grade:subjectGrade,pending:pendingActivation?pendingActivation.rec.out:null,question:currentQuestion?{id:currentQuestion.id,answer:currentQuestion.answer,choices:currentQuestion.choices.slice(),topic:currentQuestion.topic,level:currentQuestion.level}:null,wrong:questionWrong,summaryOpen,stats:JSON.parse(JSON.stringify(subjectStats))}),getMathBank:()=>MATH_BANK.map(q=>({...q,choices:q.choices.slice()})),validateMathBank,selectSubjectMode:(on,g)=>selectSubjectMode(on,g),answerSubject:value=>answerMath(value),guideSubject:()=>showMathGuide(),completeGuided:()=>completeSubjectChallenge(true),continueSummary:()=>{if(summaryOpen){summaryOpen=false;$("summaryDlg").close()}},getRecipeCount:()=>RECIPES.length,getIndexedRecipeCount:()=>RECIPE_MAP.size,getSynonymCount:()=>Object.keys(SYNONYMS).length,getIconCount:()=>ICON_KEYS.length,getMilestoneCount:()=>MILESTONES.length,testCombine:(a,b)=>lookupOfflineRecipe(a,b),loadCustom:arr=>loadPack("custom",arr),loadPack:k=>loadPack(k),getUnlocked:()=>Array.from(unlocked.keys()),getBoardCount:()=>nodes.length,getNodes:()=>nodes.map(n=>({name:n.name,x:n.x,y:n.y})),playPair:(a,b)=>playPair(a,b),arrange,clear:()=>clearBoard(true),normalizeAiResult,getMaterials:()=>Array.from(document.querySelectorAll(".token")).map(n=>n.className),getDiscovered:()=>Array.from(discovered.keys()),getAiState:()=>({enabled:aiConfig.enabled,stored:sessionStorage.getItem(AI_KEY)}),getEraCount:()=>ERAS.length,getEraIndex:()=>eraIndex,getMaxEraIndex:()=>maxEraIndex,getEraQueue:()=>eraQueue.map(x=>({name:x.era.name,hit:x.hit,added:x.added})),getEraInfo:()=>ERAS.map((e,i)=>({name:e.name,index:i,current:i===eraIndex,unlocked:i<=maxEraIndex,trigger:e.trigger,gifts:e.gifts})),getGiftRecords:()=>Array.from(discovered.values()).filter(r=>r.source==="gift").map(r=>r.out),isEraOpen:()=>eraOpen,nextEraOverlay:()=>nextEraOverlay(),openEraDlg:()=>openEraDlg(),switchEra:i=>switchEra(i),getGuideState:()=>({dismissed:guideDismissed,forced:guideForced,hidden:$("guide").classList.contains("hidden")}),getMusicState:()=>({playing:musicPlaying,track:MUSIC_TRACKS[musicTrack].name,trackIndex:musicTrack,trackCount:MUSIC_TRACKS.length,autoEra:musicAutoEra,step:musicStep,timer:Boolean(musicTimer),gain:musicGain?musicGain.gain.value:0}),chooseMathQuestion:(isNew)=>chooseMathQuestion(isNew),getSfxState:()=>soundEnabled,startMusic:i=>startMusic(i),stopMusic:()=>stopMusic(),primeEraTest:(stage,names)=>{loadPack("elements");for(let i=1;i<stage;i++)grantEraGifts(ERAS[i]);eraIndex=maxEraIndex=stage-1;(names||[]).forEach(name=>{if(!unlocked.has(name))unlocked.set(name,{name,rare:false,order:++unlockSeq})});eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");renderEraRibbon();renderVault();updateCount()}};
 Object.assign(window.__SYNTH_TEST__,{getVersion:()=>GAME_VERSION,getSaveState:()=>({valid:validLocalSave(readLocalSave()),stored:readLocalSave(),storageOkay,lastSavedAt}),forceSave:()=>writeLocalSave(),restoreSaved:()=>{const d=readLocalSave();return d?restoreLocalSave(d):false},enterGame,finishIntro,startIntro,openNews:()=>$("newsDlg").showModal(),getEntryState:()=>({visible:!$("entryScreen").classList.contains("hidden"),introPlaying:$("entryScreen").classList.contains("intro-playing"),videoMissing:$("entryVisual").classList.contains("video-missing"),videoReady:entryVideo.readyState>=1,videoWidth:entryVideo.videoWidth||0,videoHeight:entryVideo.videoHeight||0,version:$("entryVersion").textContent}),getEraFun:i=>eraFun(i),getColdFact:name=>coldFact(name)});
-availableSave=readLocalSave();syncOrientationMode();syncDifficultyUI();updateAiState();loadPack("elements",null,true);if(availableSave)restoreLocalSave(availableSave);syncMotionUI();syncSubjectModeUI();syncMusicUI();updateEntryUI();gameReady=true;updateSaveUI();startIntro(false);requestAnimationFrame(tick);
+availableSave=readLocalSave();syncOrientationMode();syncDifficultyUI();resetEraSceneCarousel();updateAiState();loadPack("elements",null,true);if(availableSave)restoreLocalSave(availableSave);syncMotionUI();syncSubjectModeUI();syncMusicUI();updateEntryUI();gameReady=true;updateSaveUI();startIntro(false);requestAnimationFrame(tick);
 })();
 </script>
 </body>
