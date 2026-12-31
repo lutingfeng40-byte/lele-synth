@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>乐乐的万物合成台 · 开场确认稿</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#101e29;color:#fff;font:16px 'Microsoft YaHei','PingFang SC',sans-serif}
+button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}
+button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #ffb921;outline-offset:4px}
+main,#intro{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+main{background:linear-gradient(155deg,#1d3641,#081920)}
+.scene{position:relative;width:min(100vw,177.78dvh);aspect-ratio:16/9;container-type:inline-size;box-shadow:0 0 60px #0006}
+.world{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{position:absolute;left:6%;top:9%;margin:0;color:#084e54;letter-spacing:.01em;font-size:6.15cqw;font-weight:1000;line-height:1.15;transform:rotate(-4deg);-webkit-text-stroke:.55cqw #fff8da;paint-order:stroke fill;text-shadow:0 .36cqw #fff8da,0 .63cqw #98541b,0 .8cqw 1.2cqw #65330855}
+h1 small{display:block;font-size:.57em;letter-spacing:.085em;margin:0 0 .18em .12em;color:#bf4e09}
+#mascot{position:absolute;right:7%;bottom:4%;height:31%;aspect-ratio:1024/1636}
+#mascot:before{content:'';position:absolute;inset:90% 4% -1%;background:radial-gradient(ellipse,#58250cca,transparent 68%);transform:rotate(-5deg)}
+#mascot img{position:relative;height:100%;filter:drop-shadow(2px 4px 3px #5b29092b)}
+.actions{position:absolute;bottom:6%;left:5%;display:flex;gap:12px;align-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:44px;padding:.74em 1.32em;font-size:clamp(14px,1.24vw,21px);font-weight:bold;background:#102a37e8;border:1px solid #ffffff70;border-radius:40px;box-shadow:0 3px 10px #09142140;white-space:nowrap}
+.primary{color:#123e41;border:2px solid #fff2bb;background:linear-gradient(#ffe491,#ffb641);box-shadow:0 4px #aa581b,0 8px 18px #1c161240}
+.pill:hover{filter:brightness(1.1)}.pill:active{transform:translateY(2px)}
+#intro{background:#081222}
+#intro:before{content:'';position:absolute;inset:-40px;background:url(portal.webp) center/cover;filter:blur(36px) brightness(.36)}
+video,#backup{position:absolute;width:100%;height:100%;object-fit:contain}
+#skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));font-size:14px}
+#controls{position:absolute;bottom:max(8%,env(safe-area-inset-bottom));text-align:center}
+#message{display:table;margin:0 auto 14px;padding:7px 16px;background:#061321df;border-radius:24px;font-size:15px}#message:empty{display:none}
+#progress{position:absolute;left:0;bottom:0;height:4px;background:#65e6cf}
+dialog{border:none;border-radius:22px;padding:12px;background:radial-gradient(#fffdf5,#ffe8ba);color:#122d36;text-align:center}dialog::backdrop{background:#041320cf}
+dialog img{display:block;max-height:72dvh;max-width:80vw;margin:0 auto 12px}dialog button{color:white}
+@media(max-aspect-ratio:1/1){
+.scene{width:100vw;height:100dvh;background:linear-gradient(165deg,#fff2c8 2%,#ffd8a1 16%,#93bad8 30%,#55778a 65%,#0b3440 94%)}
+.world{top:24%;height:64%;object-position:62% 50%;mask-image:linear-gradient(transparent,#000 14%,#000 88%,transparent)}
+h1{top:7%;left:11%;font-size:14cqw;-webkit-text-stroke:1.3cqw #fff8da;text-shadow:0 .9cqw #fff8da,0 1.45cqw #98541b,0 2cqw 3cqw #65330855}
+#mascot{height:23%;bottom:15%;right:4%}.actions{bottom:max(5%,env(safe-area-inset-bottom));left:0;width:100%;justify-content:center;gap:8px}
+.pill{padding:.74em 1em}#controls{bottom:16%}}
+@media(max-height:460px){#controls{bottom:6%}.pill{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){main:not([hidden]) .scene{animation:arrive .65s ease-out}@keyframes arrive{from{opacity:.1;transform:scale(1.04)}}}
+</style>
+<main hidden>
+ <div class="scene">
+  <img class="world" src="world.webp" alt="从火山瀑布、帆船水车到蒸汽火车、城市和升空的火箭">
+  <h1><small>乐乐的</small>万物合成台</h1>
+  <button id="mascot" aria-label="放大查看乐乐"><img src="lele.webp" alt="乐乐挥手"></button>
+  <div class="actions"><button class="pill primary" id="replay">↻　重播开场</button><button class="pill" id="zoom">查看乐乐大图</button></div>
+ </div>
+</main>
+<dialog aria-label="乐乐形象确认"><a href="lele.webp" aria-label="查看乐乐原图"><img alt="乐乐角色全身图" src="lele.webp"></a><button id="close" class="pill">返回主视觉</button></dialog>
+<section id="intro" aria-label="穿越时代开场动画">
+ <video muted playsinline webkit-playsinline preload="auto" poster="portal.webp" aria-label="时空门带你穿越不同的时代"></video>
+ <img id="backup" hidden alt="时空门穿越动画">
+ <button class="pill" id="skip">跳过动画 ›</button>
+ <div id="controls"><div id="message" role="status">正在加载</div>
+  <button hidden class="pill primary" id="play">播放动画</button>
+  <button hidden class="pill" id="alternate">播放备用动画</button>
+ </div><div id="progress"></div>
+</section>
+<script>
+const q=s=>document.querySelector(s), movie=q('video'), intro=q('#intro'), home=q('main'), detail=q('dialog');
+const play=q('#play'), alt=q('#alternate'), backup=q('#backup'), msg=q('#message');
+let timer, attempt=0;
+function controls(text,label='',fallback=false){
+ clearTimeout(timer); msg.textContent=text; play.hidden=!label;play.textContent=label;alt.hidden=!fallback;
+}
+function finish(){
+ ++attempt;controls('');movie.pause();backup.hidden=true;backup.removeAttribute('src');intro.hidden=true;home.hidden=false;
+}
+function failed(){
+ if(intro.hidden||!backup.hidden)return;
+ ++attempt;movie.pause();controls('开场视频未能加载','重新加载',true);
+}
+function loading(){
+ controls('正在加载');timer=setTimeout(failed,12000);
+}
+async function start(){
+ const id=++attempt;
+ home.hidden=true;intro.hidden=false;movie.hidden=false;backup.hidden=true;backup.removeAttribute('src');
+ q('#progress').style.width='0';loading();movie.muted=true;
+ if(movie.error||!movie.hasAttribute('src'))movie.src='../assets/tiangong-time-travel.mp4';
+ else if(movie.paused&&movie.readyState<2)movie.load();
+ else movie.currentTime=0;
+ try{await movie.play()}catch(e){
+  if(id!==attempt)return;
+  if(e.name==='NotAllowedError')controls('','播放动画',true);else failed();
+ }
+}
+movie.onplaying=()=>{if(intro.hidden||!backup.hidden||!play.hidden)movie.pause();else controls('')};
+movie.onwaiting=()=>{if(!movie.paused&&!intro.hidden&&backup.hidden&&play.hidden)loading()};
+movie.ontimeupdate=()=>{if(movie.duration)q('#progress').style.width=100*movie.currentTime/movie.duration+'%'};
+movie.onerror=failed;movie.onended=finish;
+alt.onclick=()=>{
+ ++attempt;movie.pause();movie.hidden=true;backup.hidden=false;controls('正在加载');
+ backup.onload=()=>{if(!backup.hidden){controls('');timer=setTimeout(finish,9400)}};
+ backup.onerror=()=>{if(!backup.hidden){backup.hidden=true;movie.hidden=false;controls('动画未能加载','重新加载')}};
+ timer=setTimeout(backup.onerror,12000);backup.src='intro.webp';
+};
+q('#skip').onclick=finish;play.onclick=q('#replay').onclick=start;
+q('#zoom').onclick=q('#mascot').onclick=()=>detail.showModal();q('#close').onclick=()=>detail.close();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)finish()});
+let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{reduce ||= localStorage.getItem('tiangong_reduce_motion')==='1'}catch{}
+if(reduce){q('.scene').style.animation='none';controls('','播放动画')}else start();
+</script>
+</html>
