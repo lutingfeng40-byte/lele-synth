@@ -356,21 +356,22 @@ body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp")}body[d
 </style>
 
 <style id="v11-lele-sunlit-style">
-/* ===== V1.1《乐乐的万物合成台》：原生明亮乐乐美术（零白雾）× 分类系统 × 时代进度条 × 顶部常驻提示 ===== */
+/* ===== V0.9.6《乐乐的万物合成台》：原生明亮乐乐美术（零白雾）× 纯横屏强制适配 × 分类系统 × 时代进度条 ===== */
 :root{
   --ink:#162e46;--ink-soft:#3d566d;--ink-dim:#5c748a;
   --gold:#e8a331;--gold-hi:#fff6dc;--jade:#1f9d87;
   --display:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --serif:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
-  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.9.5");
+  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.9.6");
+  --app-w:100vw;--app-h:100dvh;
 }
-body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.9.5")}
-body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.9.5")}
-body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.9.5")}
-body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.9.5")}
-body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.9.5")}
-body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.9.5")}
+body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.9.6")}
+body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.9.6")}
+body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.9.6")}
+body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.9.6")}
+body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.9.6")}
+body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.9.6")}
 
 html,body{background:#dbeeff;color:var(--ink)}
 /* 彻底去除白雾遮罩与提亮滤镜，直接展示原生明亮美术 */
@@ -708,7 +709,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 .era-gift strong{color:#15314d}
 
 /* ==================== 明亮原生开场主界面（零白雾、无副标题、无重播键、无公告按钮、零首帧闪现） ==================== */
-.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.9.5") center/cover no-repeat}
+.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.9.6") center/cover no-repeat}
 .entry-screen.intro-playing{background:#fffdf6!important;animation:none!important}
 .entry-screen.intro-playing .entry-shell{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)}
 .entry-screen:not(.intro-playing) .entry-shell{opacity:1;visibility:visible;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
@@ -726,34 +727,6 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 .intro-loader img{width:84px;height:84px;border-radius:50%;border:3px solid #f2b749;box-shadow:0 10px 26px rgba(48,32,12,.18);animation:leleBob 1.8s ease-in-out infinite}
 .intro-loader span{padding:6px 16px;border-radius:999px;background:rgba(255,253,247,.94);border:1.5px solid #e2b45e;color:#15314d;font-size:14px;font-weight:800;letter-spacing:.04em}
 .intro-controls{z-index:12}
-
-/* ===== 手机竖屏旋转提示守卫（引导用户旋转至横屏获得最佳游戏与动画体验） ===== */
-.rotate-guard{
-  position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  padding:28px 24px;text-align:center;
-  background:radial-gradient(circle at 50% 30%,#fffef9 0%,#e6f4ff 55%,#ffefd2 100%);
-}
-.rotate-guard-card{
-  max-width:320px;padding:24px 22px;border-radius:24px;border:2px solid #e2b45e;
-  background:rgba(255,253,247,.96);box-shadow:0 18px 42px rgba(24,48,72,.18);
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-}
-.rotate-guard-avatar{width:76px;height:76px;border-radius:50%;border:3px solid #f2b749;box-shadow:0 8px 20px rgba(48,32,12,.18)}
-.rotate-phone-ico{
-  width:52px;height:32px;border:3px solid #1f9d87;border-radius:8px;position:relative;
-  animation:phoneTurn 2.2s ease-in-out infinite;
-}
-.rotate-phone-ico::after{content:"";position:absolute;right:4px;top:50%;transform:translateY(-50%);width:4px;height:10px;border-radius:2px;background:#1f9d87}
-@keyframes phoneTurn{0%,20%{transform:rotate(-90deg)}55%,85%{transform:rotate(0deg)}100%{transform:rotate(-90deg)}}
-.rotate-guard-card h3{margin:0;color:#15314d;font-size:19px;font-weight:900}
-.rotate-guard-card p{margin:0;color:#4a6177;font-size:13px;font-weight:600;line-height:1.5}
-.rotate-dismiss{
-  margin-top:4px;padding:7px 16px;border-radius:999px;border:1.5px solid #d6b16a;
-  background:#ffffff;color:#4b6277;font-size:12px;font-weight:700;cursor:pointer;
-}
-@media(max-width:760px) and (orientation:portrait){
-  body:not(.portrait-allowed) .rotate-guard{display:flex}
-}
 .era-diff-badge{
   display:inline-block;padding:1px 7px;border-radius:999px;margin-left:5px;
   background:#fff0c4;color:#a85f0a;font-size:10.5px;font-weight:900;vertical-align:middle;
@@ -793,7 +766,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 #subjectDlg.mode-launch{
   position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
   margin:0;border:0;border-radius:0;overflow:hidden;
-  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.9.5") center/cover no-repeat;
+  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.9.6") center/cover no-repeat;
   box-shadow:none;
 }
 #subjectDlg.mode-launch[open]{display:flex;flex-direction:column}
@@ -855,87 +828,147 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
   background:linear-gradient(180deg,#2bb99f,#1a8f7a);color:#ffffff;box-shadow:0 3px 0 #126959;
 }
 
-/* ==================== 手机横屏专项精细适配（如 844×390 / 780×360 / 667×375） ==================== */
-@media(max-height:520px) and (orientation:landscape){
-  .topbar{height:44px;padding:0 12px}
-  .brand-logo{width:84px;height:28px}
-  .brand-title{font-size:16px}
-  .topbar .wood-btn{height:32px;min-width:32px;padding:0 9px;font-size:12px}
-  .bottombar{height:44px;padding:0 10px;gap:8px}
-  .slot{height:30px;padding:0 10px;font-size:11.5px}
-  .lore{padding:4px 10px}
-  .lore-title{font-size:12px}
-  .lore-body{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
-  .hint-btn{height:30px;padding:0 11px;font-size:11.5px}
-  .vault{width:196px!important;top:6px;bottom:6px;right:6px}
-  .vault-head{padding:6px 10px}
-  .vault-head strong{font-size:14px}
-  .vault-tools{padding:5px 7px}
-  .search{height:28px;font-size:11.5px;padding:0 8px}
-  .filters{gap:3px;margin-top:4px}
-  .filter{min-width:40px;padding:2px 5px;font-size:10px}
-  .vault-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}
-  .vault-item{padding:5px 3px}
-  .vault-item .token-label{font-size:11px!important}
-  .era-hud{left:8px;top:6px;gap:6px}
-  .era-nav{width:38px!important;height:38px!important}
-  .era-progress-pill{min-width:142px;max-width:210px;padding:4px 9px;gap:2px}
-  .era-prog-top{font-size:11px}
-  .era-prog-tip{font-size:10px}
-  .hint-popup{top:6px;width:min(420px,calc(100% - 260px));padding:6px 10px;gap:8px;border-radius:14px}
-  .hint-popup-avatar{width:32px;height:32px}
-  .hint-popup-head strong{font-size:12.5px}
-  .hint-popup-body p{font-size:11px}
-  .bottom-left-dock{left:8px;bottom:6px;gap:5px}
-  .quick-board-tools .wood-btn{height:28px;padding:0 9px;font-size:11px}
-  .lele-avatar-btn{width:46px;height:46px;border-width:2px}
-  .lele-speech{max-width:185px;padding:5px 9px;font-size:11px}
-  .entry-shell{padding:18px 26px!important}
-  .entry-title-wrap{margin-top:12px}
-  .entry-title{font-size:clamp(28px,4.5vw,42px)}
-  .entry-actions{margin-top:16px}
-  .entry-actions .primary{min-height:44px;padding:0 30px;font-size:15px}
-  .entry-save{margin-top:10px;font-size:11px}
-  .mode-launch .dlg-head{height:46px;padding:0 16px}
-  .mode-launch .dlg-head h2{font-size:17px}
-  .mode-launch .lele-mini-badge{width:28px;height:28px}
-  .mode-back-btn,.mode-head-right .secondary{min-height:30px;padding:0 12px;font-size:12px}
-  .mode-launch .dlg-body{padding:10px 14px;align-items:center}
-  .mode-launch .subject-modes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px;width:100%}
-  .mode-launch .subject-mode{border-radius:16px;border-width:2px;flex-direction:column!important}
-  .mode-art{width:100%!important;min-height:0!important;aspect-ratio:16/9!important}
-  .mode-badge{left:6px;top:6px;padding:2px 7px;font-size:10px}
-  .mode-info{padding:8px 10px 10px}
-  .mode-launch .subject-mode strong{font-size:15px}
-  .mode-launch .subject-mode span{margin-top:3px;font-size:10.5px;line-height:1.3}
-  .mode-cta{margin-top:8px;height:30px;font-size:12px}
+/* ==================== 纯横屏强制引擎（彻底删除手机竖屏模式，竖持/锁屏/微信内置浏览器自动 90° 全屏横置） ==================== */
+.workspace{height:calc(var(--app-h,100dvh) - var(--header-h) - var(--footer-h))!important}
+.entry-shell{min-height:var(--app-h,100dvh)!important}
+.milestone{width:min(510px,88%)}
+.toast{max-width:80%}
+.era-card{width:min(640px,92%)}
+.music-panel{max-width:calc(100% - 20px)}
+
+html.force-landscape{overflow:hidden}
+html.force-landscape body{
+  position:fixed!important;left:50%!important;top:50%!important;
+  width:var(--app-w,100dvh)!important;height:var(--app-h,100vw)!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  transform-origin:center center!important;
+  overflow:hidden!important;
 }
+html.force-landscape #subjectDlg.mode-launch{
+  position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;margin:0!important;
+  width:var(--app-w,100dvh)!important;max-width:none!important;
+  height:var(--app-h,100vw)!important;max-height:none!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  transform-origin:center center!important;
+}
+html.force-landscape dialog:not(.mode-launch){
+  position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;margin:0!important;
+  width:min(620px,calc(var(--app-w,100dvh) - 28px))!important;
+  max-width:calc(var(--app-w,100dvh) - 28px)!important;
+  max-height:calc(var(--app-h,100vw) - 20px)!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important;
+  transform-origin:center center!important;
+}
+html.force-landscape dialog:not(.mode-launch) .dlg-body{
+  max-height:calc(var(--app-h,100vw) - 128px)!important;
+}
+html.force-landscape .entry-screen{overflow:hidden!important}
+
+/* ==================== 手机纯横屏统一精细适配（原生横屏 844×390 与 强制横屏 390×844 共用一套样式） ==================== */
+html.compact-landscape{--header-h:44px;--footer-h:44px;--vault-w:196px}
+html.compact-landscape .topbar{height:44px!important;padding:0 12px!important}
+html.compact-landscape .brand{min-width:auto!important;gap:8px!important}
+html.compact-landscape .brand-logo{width:84px!important;height:28px!important;padding:0!important}
+html.compact-landscape .brand-title{display:block!important;font-size:16px!important}
+html.compact-landscape .topbar .tool-group{gap:6px!important;justify-content:flex-end!important}
+html.compact-landscape .topbar .wood-btn{height:32px!important;min-height:32px!important;min-width:34px!important;width:auto!important;padding:0 9px!important;font-size:12px!important}
+html.compact-landscape .topbar .wood-btn.icon-only{width:34px!important;min-width:34px!important;padding:0!important}
+html.compact-landscape .topbar .book-tool{min-width:52px!important;padding:0 9px!important}
+html.compact-landscape .bottombar{height:44px!important;padding:0 10px!important;gap:8px!important}
+html.compact-landscape .slot{height:30px!important;min-width:74px!important;padding:0 10px!important;font-size:11.5px!important}
+html.compact-landscape .lore{height:34px!important;padding:4px 10px!important}
+html.compact-landscape .lore-title{font-size:12px!important}
+html.compact-landscape .lore-body{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+html.compact-landscape .hint-btn{height:30px!important;padding:0 11px!important;font-size:11.5px!important}
+html.compact-landscape .vault{width:196px!important;top:6px!important;bottom:6px!important;right:6px!important}
+html.compact-landscape .vault-toggle{left:-30px!important;width:30px!important;height:66px!important;font-size:16px!important}
+html.compact-landscape .vault-head{padding:6px 10px!important}
+html.compact-landscape .vault-head strong{font-size:14px!important}
+html.compact-landscape .vault-tools{padding:5px 7px!important}
+html.compact-landscape .search{height:28px!important;font-size:11.5px!important;padding:0 8px!important}
+html.compact-landscape .filters{gap:3px!important;margin-top:4px!important}
+html.compact-landscape .filter{min-width:40px!important;min-height:24px!important;padding:2px 5px!important;font-size:10px!important}
+html.compact-landscape .vault-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:6px!important}
+html.compact-landscape .vault-item{height:70px!important;padding:5px 3px!important}
+html.compact-landscape .vault-item .token-shell{width:38px!important;height:38px!important}
+html.compact-landscape .vault-item .token-body{width:38px!important;height:38px!important}
+html.compact-landscape .vault-item .token-body svg{width:30px!important;height:30px!important}
+html.compact-landscape .vault-item .token-label{font-size:11px!important}
+html.compact-landscape .token:not(.vault-item){width:86px!important;height:86px!important;gap:4px!important}
+html.compact-landscape .token-shell{width:62px!important;height:62px!important}
+html.compact-landscape .token-body{width:62px!important;height:62px!important}
+html.compact-landscape .token-body svg{width:46px!important;height:46px!important}
+html.compact-landscape .token .token-label{font-size:11.5px!important;padding:2px 8px!important}
+html.compact-landscape .era-hud{left:8px!important;top:6px!important;gap:6px!important}
+html.compact-landscape .era-nav{width:38px!important;height:38px!important}
+html.compact-landscape .era-progress-pill{min-width:142px!important;max-width:210px!important;padding:4px 9px!important;gap:2px!important}
+html.compact-landscape .era-prog-top{font-size:11px!important}
+html.compact-landscape .era-prog-tip{font-size:10px!important}
+html.compact-landscape .hint-popup{top:6px!important;width:min(420px,calc(100% - 260px))!important;padding:6px 10px!important;gap:8px!important;border-radius:14px!important}
+html.compact-landscape .hint-popup-avatar{width:32px!important;height:32px!important}
+html.compact-landscape .hint-popup-head strong{font-size:12.5px!important}
+html.compact-landscape .hint-popup-body p{font-size:11px!important}
+html.compact-landscape .guide{width:min(300px,56%)!important;padding:10px 32px 10px 14px!important}
+html.compact-landscape .guide strong{font-size:15px!important}
+html.compact-landscape .guide span{font-size:11px!important;margin-top:4px!important}
+html.compact-landscape .bottom-left-dock{left:8px!important;bottom:6px!important;gap:5px!important}
+html.compact-landscape .quick-board-tools .wood-btn{height:28px!important;min-height:28px!important;padding:0 9px!important;font-size:11px!important}
+html.compact-landscape .lele-avatar-btn{width:46px!important;height:46px!important;border-width:2px!important}
+html.compact-landscape .lele-speech{max-width:185px!important;padding:5px 9px!important;font-size:11px!important}
+html.compact-landscape .entry-screen{background-position:center!important}
+html.compact-landscape .entry-shell{align-items:center!important;padding:18px 26px!important}
+html.compact-landscape .entry-copy{width:min(480px,64%)!important}
+html.compact-landscape .entry-brand .brand-logo{width:104px!important;height:32px!important}
+html.compact-landscape .entry-title-wrap{margin-top:12px!important}
+html.compact-landscape .entry-title{font-size:clamp(28px,4.5vmax,40px)!important}
+html.compact-landscape .entry-actions{margin-top:16px!important;display:flex!important}
+html.compact-landscape .entry-actions .primary{min-height:44px!important;padding:0 30px!important;font-size:15px!important}
+html.compact-landscape .entry-save{margin-top:10px!important;font-size:11px!important}
+html.compact-landscape .entry-version{position:fixed!important;right:18px!important;bottom:12px!important;margin-top:0!important}
+html.compact-landscape .intro-controls{right:14px!important;top:12px!important}
+html.compact-landscape .intro-pill{min-height:34px!important;padding:0 13px!important;font-size:12px!important}
+html.compact-landscape .mode-launch .dlg-head{height:46px!important;padding:0 16px!important}
+html.compact-landscape .mode-launch .dlg-head h2{font-size:17px!important}
+html.compact-landscape .mode-launch .lele-mini-badge{width:28px!important;height:28px!important}
+html.compact-landscape .mode-back-btn,html.compact-landscape .mode-head-right .secondary{min-height:30px!important;padding:0 12px!important;font-size:12px!important}
+html.compact-landscape .mode-launch .dlg-body{padding:10px 14px!important;align-items:center!important}
+html.compact-landscape .mode-launch .subject-modes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+html.compact-landscape .mode-launch .subject-mode{border-radius:16px!important;border-width:2px!important;flex-direction:column!important;min-height:0!important;padding:0!important}
+html.compact-landscape .mode-art{width:100%!important;min-height:0!important;aspect-ratio:16/9!important}
+html.compact-landscape .mode-badge{left:6px!important;top:6px!important;padding:2px 7px!important;font-size:10px!important}
+html.compact-landscape .mode-info{padding:8px 10px 10px!important}
+html.compact-landscape .mode-launch .subject-mode strong{font-size:15px!important}
+html.compact-landscape .mode-launch .subject-mode span{margin-top:3px!important;font-size:10.5px!important;line-height:1.3!important}
+html.compact-landscape .mode-cta{margin-top:8px!important;height:30px!important;font-size:12px!important}
+html.compact-landscape dialog:not(.mode-launch) .dlg-head{height:44px!important;padding:0 14px!important}
+html.compact-landscape dialog:not(.mode-launch) .dlg-head h2{font-size:16px!important}
+html.compact-landscape dialog:not(.mode-launch) .dlg-close{width:32px!important;height:32px!important;font-size:17px!important}
+html.compact-landscape dialog:not(.mode-launch) .dlg-body{padding:10px 14px!important}
+html.compact-landscape dialog:not(.mode-launch) .dlg-foot{min-height:46px!important;padding:6px 14px!important}
+html.compact-landscape .more-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html.compact-landscape .more-actions .wood-btn{min-height:42px!important;font-size:12.5px!important}
+html.compact-landscape .more-actions .danger-tool{grid-column:1/-1!important}
+html.compact-landscape .math-result{margin:6px 0!important;padding:7px 10px!important;gap:10px!important}
+html.compact-landscape .math-result-art{width:42px!important;height:42px!important}
+html.compact-landscape .math-result-copy strong{font-size:17px!important;margin-top:1px!important}
+html.compact-landscape .math-stem{font-size:16px!important;line-height:1.45!important}
+html.compact-landscape .math-choices{margin-top:8px!important;gap:7px!important}
+html.compact-landscape .math-choice{min-height:36px!important;font-size:14.5px!important;padding:5px 10px!important}
+html.compact-landscape .math-feedback{min-height:34px!important;margin-top:8px!important;padding:6px 10px!important;font-size:11.5px!important}
+html.compact-landscape .math-foot{flex-direction:row!important;align-items:center!important}
+html.compact-landscape .math-foot-note{font-size:10.5px!important}
+html.compact-landscape .era-card{padding:12px 18px 14px!important;max-height:calc(100% - 14px)!important;overflow-y:auto!important}
+html.compact-landscape .era-ornament{width:50px!important;height:50px!important}
+html.compact-landscape .era-ornament svg{width:38px!important;height:38px!important}
+html.compact-landscape .era-big{font-size:26px!important}
+html.compact-landscape .era-desc{margin-top:6px!important;font-size:11.5px!important;line-height:1.5!important}
+html.compact-landscape .era-gifts{margin:6px 0 10px!important;min-height:48px!important}
+html.compact-landscape .era-gift-ic{width:42px!important;height:42px!important}
+html.compact-landscape .era-gift-ic svg{width:32px!important;height:32px!important}
+html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:960px) and (min-height:521px){
-  .mode-launch .subject-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .hint-popup{width:calc(100% - 40px);top:74px}
-}
-@media(max-width:560px) and (min-height:521px){
-  .mode-launch .dlg-head{height:58px;padding:0 12px}
-  .mode-head-left{gap:8px}
-  .mode-back-btn,.mode-head-right .secondary{min-height:34px;padding:0 11px;font-size:12px;white-space:nowrap}
-  .mode-launch .dlg-head h2{font-size:16px;gap:6px;white-space:nowrap}
-  .mode-launch .lele-mini-badge{width:28px;height:28px}
-  .mode-launch .dlg-body{align-items:flex-start;padding:12px}
-  .mode-launch .subject-modes{grid-template-columns:1fr;gap:12px}
-  .mode-launch .subject-mode{flex-direction:row;align-items:stretch;border-radius:18px}
-  .mode-art{width:128px;aspect-ratio:auto;min-height:126px}
-  .mode-badge{left:8px;top:8px;padding:3px 8px;font-size:10.5px}
-  .mode-info{padding:12px 14px}
-  .mode-launch .subject-mode strong{font-size:19px}
-  .mode-launch .subject-mode span{margin-top:4px;font-size:12px}
-  .mode-cta{margin-top:10px;height:34px;font-size:13px}
-  .era-progress-pill{min-width:140px;max-width:190px;padding:5px 10px}
-  .lele-avatar-btn{width:52px;height:52px}
-  .lele-speech{max-width:180px;font-size:11.5px;padding:7px 10px}
-  .quick-board-tools .wood-btn{height:32px;padding:0 10px;font-size:11.5px}
-  .hint-popup{width:calc(100% - 24px);top:72px;padding:8px 10px}
-  .hint-popup-avatar{width:38px;height:38px}
-  .entry-title{font-size:32px}
+  html:not(.force-landscape) .mode-launch .subject-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  html:not(.force-landscape) .hint-popup{width:calc(100% - 40px);top:74px}
 }
 </style>
 
@@ -944,7 +977,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 <canvas id="deskCanvas" aria-hidden="true"></canvas>
 <div class="lantern-glow" aria-hidden="true"></div><div class="desk-edge" aria-hidden="true"></div>
 <header class="topbar">
-  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.9.5" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
+  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.9.6" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
   <div class="tool-group" aria-label="案台工具">
     <button type="button" class="wood-btn jade book-tool" id="bookBtn" title="万物图鉴" aria-label="万物图鉴"><span class="tool-symbol" aria-hidden="true">▦</span><span id="bookCount">4</span></button>
     <button type="button" class="wood-btn audio-btn icon-only" id="audioBtn" title="音效与背景音乐" aria-label="音效与背景音乐"></button>
@@ -954,14 +987,14 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 <main class="workspace" id="workspace">
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="era-hud" id="eraHud"><button type="button" class="era-nav" id="eraRibbon" aria-label="当前篇章" title="点击查看时代长卷，左右滑动切换已解锁篇章"></button><button type="button" class="era-progress-pill" id="eraProgressPill" title="点击查看时代长卷"><div class="era-prog-top"><strong id="eraProgName">洪荒时代<em class="era-diff-badge" id="eraDiffBadge">★ 入门</em></strong><span id="eraProgCount">0 / 4</span></div><div class="era-prog-bar"><div class="era-prog-fill" id="eraProgFill"></div></div><div class="era-prog-tip" id="eraProgTip">试试把 水＋土 或 水＋火 碰一撞，发现 4 件即入文明</div></button></div>
-  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
+  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
   <div class="guide" id="guide"><button type="button" class="guide-close" id="guideClose" aria-label="关闭提示">×</button><strong>两物相撞，合成万物</strong><span>先试试把「水」拖到「土」或「火」上，轻松开启第一时代</span><small class="guide-era" id="guideEra"></small></div>
   <div class="bottom-left-dock" id="bottomLeftDock">
     <div class="quick-board-tools">
       <button type="button" class="wood-btn" id="arrangeBtn" title="整理符石" aria-label="整理符石"><span class="tool-symbol" aria-hidden="true">◇</span><span>整理符石</span></button>
       <button type="button" class="wood-btn" id="clearBtn" title="清空案台，不影响图鉴" aria-label="清空案台，不影响图鉴"><span class="tool-symbol" aria-hidden="true">⌫</span><span>清空案台</span></button>
     </div>
-    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，拖两枚符石撞一撞吧</div></div>
+    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，拖两枚符石撞一撞吧</div></div>
   </div>
   <div id="boardLayer" aria-label="天工案台操作区"></div>
   <aside class="vault" id="vault" aria-label="中式多宝格元素库">
@@ -984,9 +1017,9 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 
 <dialog id="bookDlg"><div class="dlg-head"><h2>万物演化图鉴</h2><button type="button" class="dlg-close" data-close="bookDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="book-tabs"><button type="button" class="wood-btn active" id="tabDisc">全部发现</button><button type="button" class="wood-btn" id="tabMs">时代钥匙</button></div><div class="book-grid" id="bookGrid"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="bookDlg">返回案台</button></div></dialog>
 <dialog id="resetDlg" aria-labelledby="resetTitle"><div class="dlg-head"><h2 id="resetTitle">重新开始？</h2><button type="button" class="dlg-close" data-close="resetDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">当前案台、已解锁图鉴和时代进度都会清空，且无法撤销。</p></div><div class="dlg-foot"><button type="button" class="secondary" id="cancelReset" data-close="resetDlg">继续游戏</button><button type="button" class="primary danger" id="confirmReset">清空并重新开始</button></div></dialog>
-<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><em class="mode-badge">自由创造</em><img src="./assets/art/card-free.webp?v=0.9.5" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math4.webp?v=0.9.5" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math5.webp?v=0.9.5" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math6.webp?v=0.9.5" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
-<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
-<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
+<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><em class="mode-badge">自由创造</em><img src="./assets/art/card-free.webp?v=0.9.6" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math4.webp?v=0.9.6" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math5.webp?v=0.9.6" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math6.webp?v=0.9.6" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
+<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
+<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
 <dialog id="reviewDlg" aria-labelledby="reviewTitle"><div class="dlg-head"><h2 id="reviewTitle">错题回顾 · 重新想一想</h2><button type="button" class="dlg-close" data-close="reviewDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">同一道题只收录一次。答对后会标记为已订正，不改变本轮答题统计。</p><div class="review-list" id="reviewList"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="reviewDlg">关闭回顾</button></div></dialog>
 <dialog id="moreDlg" class="more-dialog" aria-labelledby="moreTitle"><div class="dlg-head"><h2 id="moreTitle">案台工具</h2><button type="button" class="dlg-close" data-close="moreDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="more-actions">
 <button type="button" class="wood-btn" id="subjectBtn" title="自由探索 / 数学学科挑战" aria-label="选择自由探索或数学学科挑战"><span class="tool-symbol" aria-hidden="true">∑</span><span>选择玩法</span></button>
@@ -995,21 +1028,20 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 <button type="button" class="wood-btn" id="motionBtn" aria-pressed="false"><span class="tool-symbol" aria-hidden="true">◎</span><span>减少动态效果：关</span></button>
 <button type="button" class="wood-btn danger-tool" id="resetBtn" title="重新开始（需确认）" aria-label="重新开始，需要二次确认"><span class="tool-symbol" aria-hidden="true">↻</span><span>重新开始</span></button>
 </div></div></dialog>
-<div class="rotate-guard" id="rotateGuard" role="dialog" aria-label="建议横屏体验"><div class="rotate-guard-card"><img class="rotate-guard-avatar" src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"><div class="rotate-phone-ico" aria-hidden="true"></div><h3>请旋转手机至横屏体验</h3><p>横屏视角更宽阔，开场动画与拖放合成都更顺手</p><button type="button" class="rotate-dismiss" id="rotateDismiss">仍以竖屏继续</button></div></div>
 <section class="entry-screen intro-playing intro-loading" id="entryScreen" aria-labelledby="entryTitle">
-  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.9.5" alt="乐乐"><span>正在开启乐乐的时光通道…</span></div><video id="entryVideo" src="./assets/tiangong-time-travel.mp4?v=0.9.5" muted playsinline webkit-playsinline preload="auto" aria-label="乐乐的万物合成台开场动画"></video><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
+  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.9.6" alt="乐乐"><span>正在开启乐乐的时光通道…</span></div><video id="entryVideo" src="./assets/tiangong-time-travel.mp4?v=0.9.6" muted playsinline webkit-playsinline preload="auto" aria-label="乐乐的万物合成台开场动画"></video><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
   <div class="intro-controls" id="introControls"><button type="button" class="intro-pill" id="introMute" aria-label="切换开场动画声音">开启声音</button><button type="button" class="intro-pill skip-btn" id="introSkip" aria-label="跳过开场动画">跳过动画 ▸</button></div>
   <div class="entry-shell">
     <div class="entry-copy">
-      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.9.5" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
+      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.9.6" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
       <div class="entry-title-wrap"><h1 class="entry-title" id="entryTitle">乐乐的万物合成台</h1></div>
       <div class="entry-actions"><button type="button" class="primary" id="entryStart">开始探索</button></div>
       <div class="entry-save" id="entrySaveNote"></div>
     </div>
-    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.9.5</div>
+    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.9.6</div>
   </div>
 </section>
-<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.9.5</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>原生明亮乐乐美术与专属图标库</strong><p>移除白雾罩层，全套 488 项物品升级专属手绘图标，多宝格新增自然/生命/文明/科技分类。</p></div><div class="update-item"><strong>严格时代门禁、进度条与顶部常驻提示</strong><p>降低前期解锁门槛并新增左上时代进度条；时代长卷逐幕揭晓；新灵感提示常驻画面上方直至目标合成。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
+<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.9.6</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>手机纯横屏体验（删除竖屏模式）</strong><p>无论是否开启手机方向锁或在微信中打开，竖持时自动以全屏横置模式运行，拖放坐标与弹窗精准重映射；横转手机后无缝切换原生横屏。</p></div><div class="update-item"><strong>原生明亮乐乐美术与专属图标库</strong><p>移除白雾罩层，全套 488 项物品升级专属手绘图标，多宝格新增自然/生命/文明/科技分类。</p></div><div class="update-item"><strong>严格时代门禁、进度条与顶部常驻提示</strong><p>降低前期解锁门槛并新增左上时代进度条；时代长卷逐幕揭晓；新灵感提示常驻画面上方直至目标合成。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
 <dialog id="saveDlg" aria-labelledby="saveTitle"><div class="dlg-head"><h2 id="saveTitle">本机存档</h2><button type="button" class="dlg-close" data-close="saveDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="save-status" id="saveStatus">进度会自动保存在当前浏览器中。</div><p class="save-detail">保存内容包括已解锁图鉴、时代篇章、案台符石、学科模式、答题与错题记录。接口密钥不会写入本机存档；清除浏览器站点数据会删除进度。</p></div><div class="dlg-foot"><button type="button" class="secondary" data-close="saveDlg">返回案台</button><button type="button" class="primary" id="saveNowBtn">立即保存</button></div></dialog>
 <script>
 (function(){
@@ -1489,9 +1521,14 @@ const desk=$("deskCanvas"),deskCtx=desk.getContext("2d"),fx=$("fxCanvas"),ctx=fx
 let W=0,H=0,DPR=1,nodes=[],unlocked=new Map(),discovered=new Map(),unlockSeq=0,nodeSeq=0,currentPack="elements",customStarters=null,slotA=null,slotB=null,filter="all",activeDrag=null,magnetTarget=null,vaultOpen=true,bookTab="disc",milestoneTimer=null,toastTimer=null,guideDismissed=false,guideForced=false;
 const particles=[],waves=[],flyers=[],fusions=[];let shake={amp:0,t:0};
 function seeded(seed){let s=seed;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function resize(){DPR=Math.min(devicePixelRatio||1,2);desk.width=Math.round(innerWidth*DPR);desk.height=Math.round(innerHeight*DPR);deskCtx.setTransform(DPR,0,0,DPR,0,0);drawDesk();const r=board.getBoundingClientRect();W=r.width;H=r.height;fx.width=Math.round(W*DPR);fx.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);nodes.forEach(n=>{const b=bounds();n.x=clamp(n.x,b.left,b.right);n.y=clamp(n.y,b.top,b.bottom)})}
-function drawDesk(){deskCtx.clearRect(0,0,innerWidth,innerHeight)}
-function bounds(){return{left:62,right:Math.max(120,W-58),top:72,bottom:Math.max(160,H-58)}}
+function isForceLandscape(){return document.documentElement.classList.contains("force-landscape")}
+function isCompactLandscape(){return document.documentElement.classList.contains("compact-landscape")}
+function toBoardPos(cx,cy){const r=board.getBoundingClientRect();return isForceLandscape()?{x:cy-r.top,y:r.right-cx}:{x:cx-r.left,y:cy-r.top}}
+function tryLockLandscape(){try{if(screen&&screen.orientation&&typeof screen.orientation.lock==="function"){const p=screen.orientation.lock("landscape");if(p&&typeof p.catch==="function")p.catch(()=>{})}}catch(_){}}
+function syncOrientationMode(){const vw=window.innerWidth||document.documentElement.clientWidth||390,vh=window.innerHeight||document.documentElement.clientHeight||844,force=vh>vw&&vw<=960,compact=Math.min(vw,vh)<=520,root=document.documentElement;root.classList.toggle("force-landscape",force);root.classList.toggle("compact-landscape",compact);root.style.setProperty("--vw",vw+"px");root.style.setProperty("--vh",vh+"px");root.style.setProperty("--app-w",(force?vh:vw)+"px");root.style.setProperty("--app-h",(force?vw:vh)+"px");resize()}
+function resize(){DPR=Math.min(devicePixelRatio||1,2);const bw=document.body.clientWidth||innerWidth,bh=document.body.clientHeight||innerHeight;desk.width=Math.round(bw*DPR);desk.height=Math.round(bh*DPR);deskCtx.setTransform(DPR,0,0,DPR,0,0);drawDesk();W=board.clientWidth||bw;H=board.clientHeight||bh;fx.width=Math.round(W*DPR);fx.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);nodes.forEach(n=>{const b=bounds();n.x=clamp(n.x,b.left,b.right);n.y=clamp(n.y,b.top,b.bottom)})}
+function drawDesk(){deskCtx.clearRect(0,0,document.body.clientWidth||innerWidth,document.body.clientHeight||innerHeight)}
+function bounds(){const c=isCompactLandscape();return{left:c?52:62,right:Math.max(120,W-(c?46:58)),top:c?52:72,bottom:Math.max(150,H-(c?48:58))}}
 function center(){const b=bounds();return{x:(b.left+b.right)/2,y:(b.top+b.bottom)/2+8}}
 function materialClass(name){return"mat-"+materialOf(name)}
 function token(name,where,rare){const el=node(where==="vault"?"button":"div","token "+materialClass(name)+(rare?" rare":""));el.dataset.name=name;el.setAttribute("aria-label",name);const mat=materialOf(name);try{el.style.setProperty("--tex",texFor(name,mat))}catch(_){}const shell=node("span","token-shell");const body=node("span","token-body");body.appendChild(makeIcon(name,where==="vault"?35:55));shell.appendChild(body);const label=node("span","token-label",name);el.append(shell,label);if(where==="vault"){el.type="button";el.classList.add("vault-item")}else{el.tabIndex=0;el.setAttribute("role","button")}return el}
@@ -1501,9 +1538,9 @@ function removeNode(n){if(!n)return;n.el.remove();nodes=nodes.filter(x=>x.id!==n
 function updateGuide(){const era=ERAS[eraIndex]||ERAS[0];if($("guideEra"))$("guideEra").textContent=eraFun(eraIndex);$("guide").classList.toggle("hidden",guideDismissed||(nodes.length>0&&!guideForced))}
 function bindNode(n){n.el.addEventListener("pointerdown",e=>{if(n.locked||pendingActivation||summaryOpen||(e.pointerType==="mouse"&&e.button!==0))return;e.preventDefault();ensureAudio();startDrag(n,e.pointerId,e.clientX,e.clientY)});n.el.addEventListener("dblclick",e=>{e.preventDefault();cloneNode(n)});n.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n.name)}});n.el.addEventListener("contextmenu",e=>e.preventDefault())}
 function cloneNode(n){if(n.locked||pendingActivation||summaryOpen)return;const b=bounds(),ang=-Math.PI*.35+(Math.random()-.5)*.8,copy=createNode(n.name,n.x,n.y,{rare:MILESTONE_SET.has(n.name)});copy.tx=clamp(n.x+Math.cos(ang)*105,b.left,b.right);copy.ty=clamp(n.y+Math.sin(ang)*85,b.top,b.bottom);copy.sx=1.16;copy.sy=.84;n.sx=.9;n.sy=1.08;SFX.clone();burst(n.x,n.y,8,materialOf(n.name));saveGame()}
-function startDrag(n,pid,cx,cy){n.dragging=true;n.tx=n.ty=null;n.el.classList.add("dragging");$("recycle").classList.add("show");activeDrag={n,pid,ox:n.x-cx,oy:n.y-cy,lx:cx,ly:cy};SFX.pickup()}
+function startDrag(n,pid,cx,cy){n.dragging=true;n.tx=n.ty=null;n.el.classList.add("dragging");$("recycle").classList.add("show");const p=toBoardPos(cx,cy);activeDrag={n,pid,ox:n.x-p.x,oy:n.y-p.y,lx:p.x,ly:p.y};SFX.pickup()}
 function findTarget(moving){let best=null,dist=108;for(const n of nodes){if(n.id===moving.id||n.locked)continue;const d=Math.hypot(n.x-moving.x,n.y-moving.y);if(d<dist){dist=d;best=n}}return best}
-window.addEventListener("pointermove",e=>{if(!activeDrag||e.pointerId!==activeDrag.pid)return;const d=activeDrag,n=d.n,dx=e.clientX-d.lx,dy=e.clientY-d.ly;d.lx=e.clientX;d.ly=e.clientY;const r=board.getBoundingClientRect();n.x=clamp(e.clientX-r.left+d.ox,25,W-25);n.y=clamp(e.clientY-r.top+d.oy,25,H-25);n.vx=dx*18;n.vy=dy*18;const rr=$("recycle").getBoundingClientRect(),over=e.clientX>rr.left-12&&e.clientX<rr.right+12&&e.clientY>rr.top-12&&e.clientY<rr.bottom+12;$("recycle").classList.toggle("hot",over);const nextTarget=over?null:findTarget(n);if(nextTarget&&nextTarget!==magnetTarget)SFX.magnet();magnetTarget=nextTarget;nodes.forEach(x=>x.el.classList.toggle("magnet",x===magnetTarget))},{passive:false});
+window.addEventListener("pointermove",e=>{if(!activeDrag||e.pointerId!==activeDrag.pid)return;const d=activeDrag,n=d.n,p=toBoardPos(e.clientX,e.clientY),dx=p.x-d.lx,dy=p.y-d.ly;d.lx=p.x;d.ly=p.y;n.x=clamp(p.x+d.ox,25,W-25);n.y=clamp(p.y+d.oy,25,H-25);n.vx=dx*18;n.vy=dy*18;const rr=$("recycle").getBoundingClientRect(),over=e.clientX>rr.left-12&&e.clientX<rr.right+12&&e.clientY>rr.top-12&&e.clientY<rr.bottom+12;$("recycle").classList.toggle("hot",over);const nextTarget=over?null:findTarget(n);if(nextTarget&&nextTarget!==magnetTarget)SFX.magnet();magnetTarget=nextTarget;nodes.forEach(x=>x.el.classList.toggle("magnet",x===magnetTarget))},{passive:false});
 function endDrag(e){if(!activeDrag||e.pointerId!==activeDrag.pid)return;const n=activeDrag.n;activeDrag=null;n.dragging=false;n.el.classList.remove("dragging");nodes.forEach(x=>x.el.classList.remove("magnet"));$("recycle").classList.remove("show","hot");const rr=$("recycle").getBoundingClientRect();if(e.clientX>rr.left-15&&e.clientX<rr.right+15&&e.clientY>rr.top-15&&e.clientY<rr.bottom+15){SFX.recycle();removeNode(n);magnetTarget=null;return}const target=findTarget(n);magnetTarget=null;if(target)performFusion(n,target);else{const b=bounds();n.tx=clamp(n.x,b.left,b.right);n.ty=clamp(n.y,b.top,b.bottom)}saveGame()}
 window.addEventListener("pointerup",endDrag);window.addEventListener("pointercancel",endDrag);
 /* ===== V3：时代跃迁系统 ===== */
@@ -1528,7 +1565,7 @@ function setEraTheme(){const era=ERAS[eraIndex];document.documentElement.style.s
 function renderEraRibbon(){const btn=$("eraRibbon");if(!btn)return;const era=ERAS[eraIndex];btn.textContent="";btn.dataset.era=eraIndex;btn.appendChild(makeIcon("时代_"+era.id,36));btn.setAttribute("aria-label","当前篇章："+era.name+(maxEraIndex>0?"。左右滑动切换已解锁篇章":""));btn.title=era.name+(maxEraIndex>0?" · 左右滑动翻页":" · 点击查看时代长卷");setEraTheme();updateEraProgressHUD()}
 function switchEra(i){if(i<0||i>maxEraIndex||i===eraIndex)return;eraIndex=i;renderEraRibbon();if($("eraDlg").open)renderEraTimeline();setLore("回到 · "+ERAS[i].name,ERAS[i].tag+"。工作台已切回这一篇章，已解锁符石全部保留。"+eraFun(i));eraRewind();toast("已回到 "+ERAS[i].name);updateGuide();saveGame()}
 function stepEra(delta){const next=clamp(eraIndex+delta,0,maxEraIndex);if(next!==eraIndex)switchEra(next)}
-function bindEraNavigator(){const btn=$("eraRibbon");let start=null,swiped=false;btn.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};swiped=false;try{btn.setPointerCapture(e.pointerId)}catch(_){}});btn.addEventListener("pointerup",e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;stepEra(dx<0?1:-1);setTimeout(()=>swiped=false,80)}else openEraDlg()});btn.addEventListener("pointercancel",()=>start=null);btn.addEventListener("click",e=>{if(swiped&&e.detail!==0){e.preventDefault();return}if(e.detail===0)openEraDlg()});btn.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();stepEra(-1)}else if(e.key==="ArrowRight"){e.preventDefault();stepEra(1)}})}
+function bindEraNavigator(){const btn=$("eraRibbon");let start=null,swiped=false;btn.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};swiped=false;try{btn.setPointerCapture(e.pointerId)}catch(_){}});btn.addEventListener("pointerup",e=>{if(!start||e.pointerId!==start.id)return;const rdx=e.clientX-start.x,rdy=e.clientY-start.y,dx=isForceLandscape()?rdy:rdx,dy=isForceLandscape()?-rdx:rdy;start=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=true;stepEra(dx<0?1:-1);setTimeout(()=>swiped=false,80)}else openEraDlg()});btn.addEventListener("pointercancel",()=>start=null);btn.addEventListener("click",e=>{if(swiped&&e.detail!==0){e.preventDefault();return}if(e.detail===0)openEraDlg()});btn.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();stepEra(-1)}else if(e.key==="ArrowRight"){e.preventDefault();stepEra(1)}})}
 
 function eraRewind(){[5,3,2,0].forEach((n,i)=>{note(SCALE[n],i*.075,.38,.05,"triangle");note(SCALE[n]*1.5,i*.075+.02,.28,.025,"sine")})}
 function openEraDlg(){renderEraTimeline();if(!$("eraDlg").open)$("eraDlg").showModal()}
@@ -1554,15 +1591,15 @@ async function performFusion(a,b){
 function finalizeFusion(pending){const{rec,rawA,rawB,mid,isNew}=pending,ms=MILESTONE_SET.has(rec.out),newMs=ms&&!discovered.has(rec.out);if(isNew)unlocked.set(rec.out,{name:rec.out,rare:rec.rare||ms,order:++unlockSeq});discovered.set(rec.out,rec);burst(mid.x,mid.y,ms?46:isNew?30:18,materialOf(rec.out));waves.push({x:mid.x,y:mid.y,r:8,max:ms?170:115,alpha:1,color:ms?"#ffe09a":"#83dbc0"});shake.amp=reducedMotion?0:ms?6:3.5;shake.t=0;SFX.merge(isNew,newMs);createNode(rec.out,mid.x,mid.y,{birth:true,isNew,rare:rec.rare||ms});if(isNew)flyToBook(mid.x,mid.y);if(newMs)showMilestone(rec);const fact=isNew?coldFact(rec.out):"";setLore((isNew?"新发现 · ":"合成 · ")+rec.out,rawA+" ＋ "+rawB+"："+rec.why+(fact?" 冷知识："+fact:""));if(activeHint&&rec.out===activeHint.out){clearHintPopup();leleSay("太棒啦，成功按提示合出「"+rec.out+"」啦")}else{leleSay(isNew?"哇，发现新造物「"+rec.out+"」啦":"成功合成「"+rec.out+"」")}if(isNew){guideForced=false;guideDismissed=true;updateGuide()}renderVault(rec.out);updateCount();checkEraProgress(rec.out);saveGame();return rec}
 function showMilestone(rec){const m=MILESTONES.find(x=>x.name===rec.out);$("msArt").textContent="";$("msArt").appendChild(makeIcon(rec.out,54));$("msKicker").textContent="时代钥匙 · "+(m?m.tier:"新时代");$("msName").textContent=rec.out;$("msDesc").textContent=rec.why;$("milestone").classList.add("show");clearTimeout(milestoneTimer);milestoneTimer=setTimeout(()=>$("milestone").classList.remove("show"),3400)}
 function burst(x,y,count,cat){if(reducedMotion)return;const colors={water:["#9df5f0","#4abbd2","#f7db8a"],fire:["#ff8a4c","#ffd36b","#d64b32"],earth:["#d7b47b","#9a7950","#f4deb1"],wind:["#d7f3e8","#8acfc2","#e7cd8c"],bio:["#a4d98c","#5cac79","#eed68a"],human:["#ffd085","#cf6850","#83c7aa"],tech:["#8ed6e0","#d9ba70","#9de0cb"]}[cat]||["#ffe0a0","#77cbb2"];for(let i=0;i<count;i++){const ang=i/count*TAU+(Math.random()-.5)*.35,s=80+Math.random()*180;particles.push({x,y,vx:Math.cos(ang)*s,vy:Math.sin(ang)*s,size:2+Math.random()*3,life:0,max:.45+Math.random()*.3,color:colors[i%colors.length],star:i%3===0})}}
-function flyToBook(x,y){if(reducedMotion)return;const br=board.getBoundingClientRect(),tr=$("bookBtn").getBoundingClientRect();flyers.push({sx:x,sy:y,cx:(x+tr.left-br.left)/2,cy:Math.min(y,tr.top-br.top)-100,tx:tr.left-br.left+tr.width/2,ty:tr.top-br.top+tr.height/2,t:0})}
+function flyToBook(x,y){if(reducedMotion)return;const tr=$("bookBtn").getBoundingClientRect(),tp=toBoardPos(tr.left+tr.width/2,tr.top+tr.height/2);flyers.push({sx:x,sy:y,cx:(x+tp.x)/2,cy:Math.min(y,tp.y)-100,tx:tp.x,ty:tp.y,t:0})}
 function renderVault(fresh){const list=$("vaultList");list.textContent="";const kw=$("searchInput").value.trim();const allItems=Array.from(unlocked.values());const counts={all:allItems.length,nature:0,life:0,civil:0,tech:0,recent:allItems.length,rare:0};allItems.forEach(x=>{const c=itemCatOf(x.name);if(counts[c]!==undefined)counts[c]++;if(x.rare||MILESTONE_SET.has(x.name))counts.rare++});const fLabels={all:"全部",nature:"自然",life:"生命",civil:"文明",tech:"科技",recent:"最新",rare:"钥匙"};document.querySelectorAll("#vaultFilters [data-filter]").forEach(btn=>{const k=btn.dataset.filter;btn.textContent=(k==="recent"||k==="all")?fLabels[k]+(k==="all"?" "+counts.all:""):fLabels[k]+(counts[k]?" "+counts[k]:"")});if($("packLabel"))$("packLabel").textContent="已收 "+allItems.length+" 种";let items=allItems.slice();if(filter==="rare")items=items.filter(x=>x.rare||MILESTONE_SET.has(x.name));else if(filter==="recent")items.sort((a,b)=>b.order-a.order);else if(filter!=="all")items=items.filter(x=>itemCatOf(x.name)===filter);let shown=0;items.forEach(item=>{if(kw&&!item.name.includes(kw))return;shown++;const el=token(item.name,"vault",item.rare);el.classList.toggle("picked",slotA===item.name||slotB===item.name);el.classList.toggle("fresh",fresh===item.name);bindVault(el,item);list.appendChild(el)});if(!shown)list.appendChild(node("div","empty-shelf",filter==="rare"?"时代钥匙尚未点亮，继续探索。":"当前分类还没有符石，换个分类或继续合成吧。"))}
-function bindVault(el,item){el.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;const sx=e.clientX,sy=e.clientY,pid=e.pointerId;let spawned=false;const move=me=>{if(me.pointerId!==pid||spawned)return;if(Math.hypot(me.clientX-sx,me.clientY-sy)>9){spawned=true;cleanup();const r=board.getBoundingClientRect(),n=createNode(item.name,me.clientX-r.left,me.clientY-r.top,{rare:item.rare});startDrag(n,pid,me.clientX,me.clientY)}};const up=ue=>{if(ue.pointerId!==pid)return;cleanup();if(!spawned)pick(item.name)};const cleanup=()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up)};window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)})}
+function bindVault(el,item){el.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;const sx=e.clientX,sy=e.clientY,pid=e.pointerId;let spawned=false;const move=me=>{if(me.pointerId!==pid||spawned)return;if(Math.hypot(me.clientX-sx,me.clientY-sy)>9){spawned=true;cleanup();const p=toBoardPos(me.clientX,me.clientY),n=createNode(item.name,p.x,p.y,{rare:item.rare});startDrag(n,pid,me.clientX,me.clientY)}};const up=ue=>{if(ue.pointerId!==pid)return;cleanup();if(!spawned)pick(item.name)};const cleanup=()=>{window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up)};window.addEventListener("pointermove",move);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up)})}
 function renderSlots(){$("slotA").textContent=slotA||"原料一";$("slotB").textContent=slotB||"原料二";$("slotA").classList.toggle("filled",Boolean(slotA));$("slotB").classList.toggle("filled",Boolean(slotB))}
 function pick(name){if(pendingActivation||summaryOpen)return;if(!slotA)slotA=name;else if(!slotB)slotB=name;else{slotA=name;slotB=null}SFX.pick();renderSlots();renderVault();if(slotA&&slotB){const a=slotA,b=slotB;slotA=slotB=null;setTimeout(()=>{renderSlots();renderVault()},220);playPair(a,b)}}
 async function playPair(a,b){if(pendingActivation||summaryOpen)return null;const c=center(),na=createNode(a,c.x-88,c.y,{rare:unlocked.get(a)&&unlocked.get(a).rare}),nb=createNode(b,c.x+88,c.y,{rare:unlocked.get(b)&&unlocked.get(b).rare});return performFusion(na,nb)}
 function clearBoard(silent){nodes.forEach(n=>n.el.remove());nodes=[];fusions.length=0;updateGuide();if(!silent)SFX.recycle();saveGame()}
 function arrange(){if(!nodes.length)return;const seen=new Map(),removed=[];const uniqCount=new Set(nodes.map(x=>x.name)).size;const maxKeep=uniqCount<=1?2:1;nodes.forEach(n=>{if(n.dragging||n.locked)return;const cnt=seen.get(n.name)||0;if(cnt>=maxKeep)removed.push(n);else seen.set(n.name,cnt+1)});removed.forEach(n=>removeNode(n));const c=center(),b=bounds(),rx=Math.max(96,(b.right-b.left)*.38),ry=Math.max(66,(b.bottom-b.top)*.36);nodes.forEach((n,i)=>{const ring=Math.floor(i/8),pos=i%8,total=Math.min(8,nodes.length-ring*8),a=pos/total*TAU-Math.PI/2+ring*.3,r=.48+ring*.3;n.tx=clamp(c.x+Math.cos(a)*rx*r,b.left,b.right);n.ty=clamp(c.y+Math.sin(a)*ry*r,b.top,b.bottom)});SFX.arrange();setLore("案台整理",removed.length?"已自动合并 "+removed.length+" 枚重复符石，剩余 "+nodes.length+" 枚整齐排开。":nodes.length+" 枚符石已整齐排开。");saveGame()}
-function loadPack(key,custom,skipSave){resetSubjectSession();currentPack="elements";customStarters=custom?custom.slice():null;clearTimeout(milestoneTimer);$("milestone").classList.remove("show");clearTimeout(eraTimer);eraTimer=null;eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");$("eraOverlay").setAttribute("aria-hidden","true");if($("eraDlg").open)$("eraDlg").close();eraIndex=0;maxEraIndex=0;fusionFailures=0;repeatFusionCounts=Object.create(null);hintCursor=0;lastHintSignature="";clearHintPopup();guideDismissed=false;guideForced=false;unlocked.clear();discovered.clear();unlockSeq=0;slotA=slotB=null;clearBoard(true);const starters=custom?custom.slice():PACKS.elements.starters.slice(),label=custom?"自选四元":"创世";starters.forEach(name=>unlocked.set(name,{name,rare:false,order:++unlockSeq}));$("packLabel").textContent="";const c=center(),b=bounds(),rx=Math.min(240,(b.right-b.left)*.30),ry=Math.min(140,(b.bottom-b.top)*.28),offs=[[-rx,-ry],[rx,-ry],[-rx,ry],[rx,ry]];starters.forEach((name,i)=>createNode(name,c.x+offs[i][0],c.y+offs[i][1],{birth:true}));renderSlots();renderVault();updateCount();renderEraRibbon();setLore("探索","拖动两枚符石相撞，看看会诞生什么。");updateGuide();if(!skipSave)saveGame()}
+function loadPack(key,custom,skipSave){resetSubjectSession();currentPack="elements";customStarters=custom?custom.slice():null;clearTimeout(milestoneTimer);$("milestone").classList.remove("show");clearTimeout(eraTimer);eraTimer=null;eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");$("eraOverlay").setAttribute("aria-hidden","true");if($("eraDlg").open)$("eraDlg").close();eraIndex=0;maxEraIndex=0;fusionFailures=0;repeatFusionCounts=Object.create(null);hintCursor=0;lastHintSignature="";clearHintPopup();guideDismissed=false;guideForced=false;unlocked.clear();discovered.clear();unlockSeq=0;slotA=slotB=null;clearBoard(true);const starters=custom?custom.slice():PACKS.elements.starters.slice(),label=custom?"自选四元":"创世";starters.forEach(name=>unlocked.set(name,{name,rare:false,order:++unlockSeq}));$("packLabel").textContent="";const c=center(),b=bounds(),cl=isCompactLandscape(),cx=c.x+(cl?36:0),cy=c.y-(cl?14:0),rx=cl?Math.min(132,(b.right-b.left)*.23):Math.min(240,(b.right-b.left)*.30),ry=cl?Math.min(54,(b.bottom-b.top)*.24):Math.min(140,(b.bottom-b.top)*.28),offs=[[-rx,-ry],[rx,-ry],[-rx,ry],[rx,ry]];starters.forEach((name,i)=>createNode(name,cx+offs[i][0],cy+offs[i][1],{birth:true}));renderSlots();renderVault();updateCount();renderEraRibbon();setLore("探索","拖动两枚符石相撞，看看会诞生什么。");updateGuide();if(!skipSave)saveGame()}
 function updateCount(){$("bookCount").textContent=String(unlocked.size)}
 function updateAiState(){}
 let activeHint=null;
@@ -1640,7 +1677,7 @@ document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("cli
 $("eraGo").addEventListener("click",()=>{SFX.pick();nextEraOverlay()});
 $("eraOverlay").addEventListener("click",e=>{if(e.target===$("eraOverlay"))nextEraOverlay()});
 window.addEventListener("keydown",e=>{if(e.key==="Escape"&&eraOpen)nextEraOverlay()});
-window.addEventListener("resize",resize);document.addEventListener("visibilitychange",()=>{last=performance.now()});
+window.addEventListener("resize",syncOrientationMode);window.addEventListener("orientationchange",()=>setTimeout(syncOrientationMode,80));if(screen&&screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener("change",syncOrientationMode);document.addEventListener("pointerdown",tryLockLandscape,{once:true});document.addEventListener("visibilitychange",()=>{last=performance.now()});
 /* ===== 学科挑战：36 道人工编写机制样版题；课堂试用前仍需教师按当学期进度审题。 ===== */
 function Q(id,g,term,topic,level,stem,answer,choices,h1,h2,explain,unit){return{id,g,term,topic,level,stem,answer,choices,h1,h2,explain,unit:unit||""}}
 const MATH_BANK=[
@@ -1710,7 +1747,7 @@ $("mathGuide").addEventListener("click",showMathGuide);$("mathGuidedDone").addEv
 $("mathDlg").addEventListener("cancel",e=>e.preventDefault());$("summaryDlg").addEventListener("cancel",e=>e.preventDefault());
 $("summaryContinue").addEventListener("click",()=>{summaryOpen=false;$("summaryDlg").close();setLore("继续探索","新造物答题激活；同一种造物每重复合成 3 次，出现一次短复习。")});
 /* ===== V0.8：时代趣味、冷知识、本机存档与品牌入场 ===== */
-const GAME_VERSION="0.9.5",SAVE_KEY="tiangong_local_save_v1";
+const GAME_VERSION="0.9.6",SAVE_KEY="tiangong_local_save_v1";
 const ERA_FUN=[
  "洪荒小剧场：水、火、土、风还不会自己写历史，它们正等你的第一次组合。",
  "文明小剧场：一块砖很普通，许多砖按秩序砌起来，就能围住一座城。",
@@ -1755,7 +1792,6 @@ $("saveBtn").addEventListener("click",()=>{updateSaveUI();$("saveDlg").showModal
 const entryVideo=$("entryVideo"),introMute=$("introMute"),introSkip=$("introSkip"),entryReplay=$("entryReplay");
 const SEEN_VER_KEY="lele_seen_version";
 function checkVersionUpdatePopup(){try{const prev=localStorage.getItem(SEEN_VER_KEY);localStorage.setItem(SEEN_VER_KEY,GAME_VERSION);if(prev&&prev!==GAME_VERSION&&!$("newsDlg").open){$("newsDlg").showModal();return true}}catch(_){}return false}
-if($("rotateDismiss"))$("rotateDismiss").addEventListener("click",()=>document.body.classList.add("portrait-allowed"));
 let introDone=false,introBufTimer=null;
 function finishIntro(){introDone=true;clearTimeout(introBufTimer);$("entryScreen").classList.remove("intro-playing","intro-loading");$("entryVisual").classList.add("video-done");if(entryVideo&&!entryVideo.paused)entryVideo.pause();checkVersionUpdatePopup()}
 function startIntro(withSound){if(reducedMotion||$("entryVisual").classList.contains("video-missing")||!entryVideo||!entryVideo.getAttribute("src")){finishIntro();return}introDone=false;clearTimeout(introBufTimer);$("entryVisual").classList.remove("video-done");$("entryScreen").classList.add("intro-playing","intro-loading");try{entryVideo.currentTime=0}catch(_){}entryVideo.muted=!withSound;if(introMute)introMute.textContent=entryVideo.muted?"开启声音":"静音播放";let started=false;const beginPlay=()=>{if(started||introDone)return;started=true;clearTimeout(introBufTimer);entryVideo.removeEventListener("canplaythrough",onReady);entryVideo.removeEventListener("progress",onProg);$("entryScreen").classList.remove("intro-loading");entryVideo.play().catch(()=>{entryVideo.muted=true;if(introMute)introMute.textContent="开启声音";entryVideo.play().catch(()=>finishIntro())})};const onReady=()=>beginPlay();const onProg=()=>{try{if(entryVideo.readyState>=3&&entryVideo.buffered.length&&entryVideo.buffered.end(0)>=3.2)beginPlay()}catch(_){}};if(entryVideo.readyState>=4){beginPlay()}else{entryVideo.addEventListener("canplaythrough",onReady);entryVideo.addEventListener("progress",onProg);introBufTimer=setTimeout(()=>{if(entryVideo.readyState>=2)beginPlay();else finishIntro()},2400)}}
@@ -1766,9 +1802,9 @@ if(introMute)introMute.addEventListener("click",()=>{entryVideo.muted=!entryVide
 if(entryReplay)entryReplay.addEventListener("click",()=>startIntro(true));
 document.addEventListener("keydown",e=>{if($("entryScreen").classList.contains("intro-playing")&&(e.key==="Escape"||e.key===" "||e.key==="Enter")){e.preventDefault();finishIntro()}});
 window.addEventListener("pagehide",()=>writeLocalSave());document.addEventListener("visibilitychange",()=>{if(document.hidden)writeLocalSave()});
-window.__SYNTH_TEST__={getHint:()=>hint(false),getActiveHint:()=>activeHint?{...activeHint}:null,iconKey,itemEraOf,itemCatOf,canCraftInEra,checkVersionUpdatePopup,getRepeatCounts:()=>({...repeatFusionCounts}),getReviewQuestions:()=>getReviewQuestions().map(q=>q.id),openWrongReview,answerReview:(id,choice)=>{const q=MATH_BANK.find(x=>x.id===id);if(!q)return false;if(choice===q.answer){const s=subjectStats[subjectGrade];if(!s.resolved.includes(id))s.resolved.push(id);renderWrongReview();return true}return false},getMotionState:()=>reducedMotion,getSubjectState:()=>({enabled:subjectMode,grade:subjectGrade,pending:pendingActivation?pendingActivation.rec.out:null,question:currentQuestion?{id:currentQuestion.id,answer:currentQuestion.answer,choices:currentQuestion.choices.slice(),topic:currentQuestion.topic,level:currentQuestion.level}:null,wrong:questionWrong,summaryOpen,stats:JSON.parse(JSON.stringify(subjectStats))}),getMathBank:()=>MATH_BANK.map(q=>({...q,choices:q.choices.slice()})),validateMathBank,selectSubjectMode:(on,g)=>selectSubjectMode(on,g),answerSubject:value=>answerMath(value),guideSubject:()=>showMathGuide(),completeGuided:()=>completeSubjectChallenge(true),continueSummary:()=>{if(summaryOpen){summaryOpen=false;$("summaryDlg").close()}},getRecipeCount:()=>RECIPES.length,getIndexedRecipeCount:()=>RECIPE_MAP.size,getSynonymCount:()=>Object.keys(SYNONYMS).length,getIconCount:()=>ICON_KEYS.length,getMilestoneCount:()=>MILESTONES.length,testCombine:(a,b)=>lookupOfflineRecipe(a,b),loadCustom:arr=>loadPack("custom",arr),loadPack:k=>loadPack(k),getUnlocked:()=>Array.from(unlocked.keys()),getBoardCount:()=>nodes.length,getNodes:()=>nodes.map(n=>({name:n.name,x:n.x,y:n.y})),playPair:(a,b)=>playPair(a,b),arrange,clear:()=>clearBoard(true),normalizeAiResult,getMaterials:()=>Array.from(document.querySelectorAll(".token")).map(n=>n.className),getDiscovered:()=>Array.from(discovered.keys()),getAiState:()=>({enabled:aiConfig.enabled,stored:sessionStorage.getItem(AI_KEY)}),getEraCount:()=>ERAS.length,getEraIndex:()=>eraIndex,getMaxEraIndex:()=>maxEraIndex,getEraQueue:()=>eraQueue.map(x=>({name:x.era.name,hit:x.hit,added:x.added})),getEraInfo:()=>ERAS.map((e,i)=>({name:e.name,index:i,current:i===eraIndex,unlocked:i<=maxEraIndex,trigger:e.trigger,gifts:e.gifts})),getGiftRecords:()=>Array.from(discovered.values()).filter(r=>r.source==="gift").map(r=>r.out),isEraOpen:()=>eraOpen,nextEraOverlay:()=>nextEraOverlay(),openEraDlg:()=>openEraDlg(),switchEra:i=>switchEra(i),getGuideState:()=>({dismissed:guideDismissed,forced:guideForced,hidden:$("guide").classList.contains("hidden")}),getMusicState:()=>({playing:musicPlaying,track:MUSIC_TRACKS[musicTrack].name,step:musicStep,timer:Boolean(musicTimer),gain:musicGain?musicGain.gain.value:0}),getSfxState:()=>soundEnabled,startMusic:i=>startMusic(i),stopMusic:()=>stopMusic(),primeEraTest:(stage,names)=>{loadPack("elements");for(let i=1;i<stage;i++)grantEraGifts(ERAS[i]);eraIndex=maxEraIndex=stage-1;(names||[]).forEach(name=>{if(!unlocked.has(name))unlocked.set(name,{name,rare:false,order:++unlockSeq})});eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");renderEraRibbon();renderVault();updateCount()}};
+window.__SYNTH_TEST__={getHint:()=>hint(false),getActiveHint:()=>activeHint?{...activeHint}:null,iconKey,itemEraOf,itemCatOf,canCraftInEra,checkVersionUpdatePopup,isForceLandscape,isCompactLandscape,syncOrientationMode,toBoardPos,getRepeatCounts:()=>({...repeatFusionCounts}),getReviewQuestions:()=>getReviewQuestions().map(q=>q.id),openWrongReview,answerReview:(id,choice)=>{const q=MATH_BANK.find(x=>x.id===id);if(!q)return false;if(choice===q.answer){const s=subjectStats[subjectGrade];if(!s.resolved.includes(id))s.resolved.push(id);renderWrongReview();return true}return false},getMotionState:()=>reducedMotion,getSubjectState:()=>({enabled:subjectMode,grade:subjectGrade,pending:pendingActivation?pendingActivation.rec.out:null,question:currentQuestion?{id:currentQuestion.id,answer:currentQuestion.answer,choices:currentQuestion.choices.slice(),topic:currentQuestion.topic,level:currentQuestion.level}:null,wrong:questionWrong,summaryOpen,stats:JSON.parse(JSON.stringify(subjectStats))}),getMathBank:()=>MATH_BANK.map(q=>({...q,choices:q.choices.slice()})),validateMathBank,selectSubjectMode:(on,g)=>selectSubjectMode(on,g),answerSubject:value=>answerMath(value),guideSubject:()=>showMathGuide(),completeGuided:()=>completeSubjectChallenge(true),continueSummary:()=>{if(summaryOpen){summaryOpen=false;$("summaryDlg").close()}},getRecipeCount:()=>RECIPES.length,getIndexedRecipeCount:()=>RECIPE_MAP.size,getSynonymCount:()=>Object.keys(SYNONYMS).length,getIconCount:()=>ICON_KEYS.length,getMilestoneCount:()=>MILESTONES.length,testCombine:(a,b)=>lookupOfflineRecipe(a,b),loadCustom:arr=>loadPack("custom",arr),loadPack:k=>loadPack(k),getUnlocked:()=>Array.from(unlocked.keys()),getBoardCount:()=>nodes.length,getNodes:()=>nodes.map(n=>({name:n.name,x:n.x,y:n.y})),playPair:(a,b)=>playPair(a,b),arrange,clear:()=>clearBoard(true),normalizeAiResult,getMaterials:()=>Array.from(document.querySelectorAll(".token")).map(n=>n.className),getDiscovered:()=>Array.from(discovered.keys()),getAiState:()=>({enabled:aiConfig.enabled,stored:sessionStorage.getItem(AI_KEY)}),getEraCount:()=>ERAS.length,getEraIndex:()=>eraIndex,getMaxEraIndex:()=>maxEraIndex,getEraQueue:()=>eraQueue.map(x=>({name:x.era.name,hit:x.hit,added:x.added})),getEraInfo:()=>ERAS.map((e,i)=>({name:e.name,index:i,current:i===eraIndex,unlocked:i<=maxEraIndex,trigger:e.trigger,gifts:e.gifts})),getGiftRecords:()=>Array.from(discovered.values()).filter(r=>r.source==="gift").map(r=>r.out),isEraOpen:()=>eraOpen,nextEraOverlay:()=>nextEraOverlay(),openEraDlg:()=>openEraDlg(),switchEra:i=>switchEra(i),getGuideState:()=>({dismissed:guideDismissed,forced:guideForced,hidden:$("guide").classList.contains("hidden")}),getMusicState:()=>({playing:musicPlaying,track:MUSIC_TRACKS[musicTrack].name,step:musicStep,timer:Boolean(musicTimer),gain:musicGain?musicGain.gain.value:0}),getSfxState:()=>soundEnabled,startMusic:i=>startMusic(i),stopMusic:()=>stopMusic(),primeEraTest:(stage,names)=>{loadPack("elements");for(let i=1;i<stage;i++)grantEraGifts(ERAS[i]);eraIndex=maxEraIndex=stage-1;(names||[]).forEach(name=>{if(!unlocked.has(name))unlocked.set(name,{name,rare:false,order:++unlockSeq})});eraQueue=[];eraOpen=false;$("eraOverlay").classList.remove("show");renderEraRibbon();renderVault();updateCount()}};
 Object.assign(window.__SYNTH_TEST__,{getVersion:()=>GAME_VERSION,getSaveState:()=>({valid:validLocalSave(readLocalSave()),stored:readLocalSave(),storageOkay,lastSavedAt}),forceSave:()=>writeLocalSave(),restoreSaved:()=>{const d=readLocalSave();return d?restoreLocalSave(d):false},enterGame,finishIntro,startIntro,openNews:()=>$("newsDlg").showModal(),getEntryState:()=>({visible:!$("entryScreen").classList.contains("hidden"),introPlaying:$("entryScreen").classList.contains("intro-playing"),videoMissing:$("entryVisual").classList.contains("video-missing"),videoReady:entryVideo.readyState>=1,videoWidth:entryVideo.videoWidth||0,videoHeight:entryVideo.videoHeight||0,version:$("entryVersion").textContent}),getEraFun:i=>eraFun(i),getColdFact:name=>coldFact(name)});
-availableSave=readLocalSave();resize();updateAiState();loadPack("elements",null,true);if(availableSave)restoreLocalSave(availableSave);syncMotionUI();syncSubjectModeUI();syncMusicUI();updateEntryUI();gameReady=true;updateSaveUI();startIntro(false);requestAnimationFrame(tick);
+availableSave=readLocalSave();syncOrientationMode();updateAiState();loadPack("elements",null,true);if(availableSave)restoreLocalSave(availableSave);syncMotionUI();syncSubjectModeUI();syncMusicUI();updateEntryUI();gameReady=true;updateSaveUI();startIntro(false);requestAnimationFrame(tick);
 })();
 </script>
 </body>
