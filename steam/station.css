@@ -48,3 +48,6 @@
 @media(max-width:650px) and (orientation:portrait){#stage{--deck:calc(12% + 20cqw)}#dispatch .row:first-child,#count{gap:4px}#dispatch .row:first-child button{padding:.35em .4em}#work.open #train{width:108cqw}#work.open #train:has(.car:nth-child(4)){width:83cqw}#work.open #route{font-size:12px}#work.open #sign{max-width:98%}}
 @media(max-width:365px){#game #dispatch .row:first-child button,#count{font-size:11px}#dispatch .row:first-child button{padding:.3em}#game{--edge:6px}}
 @media(max-height:550px) and (orientation:landscape){#stage{--deck:40%}#game #dispatch{gap:8px;flex-direction:row}#work.electric #driver{bottom:34%}}
+
+#bgm{position:absolute;right:var(--edge);top:calc(var(--top) + clamp(51px,8vmin,71px));padding:0;width:clamp(42px,6.6vmin,60px);aspect-ratio:1;border-radius:50%;z-index:4;font-size:1.25em}
+#sound[hidden]+#bgm,#game:has(.open:not([hidden])) #bgm{display:none}
