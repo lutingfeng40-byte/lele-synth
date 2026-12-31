@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>乐乐的万物合成台</title>
 <style>
 :root{
@@ -355,24 +355,23 @@ body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp")}body[d
 @media(max-width:560px){.brand-logo{width:92px;height:34px;padding:0}.topbar .tool-group{gap:5px}.topbar .tool-group .wood-btn{width:38px;min-width:38px;min-height:38px}.topbar .book-tool{width:52px;min-width:52px}.entry-screen{animation:none;background-position:60% center}.entry-shell{align-items:flex-end;padding:22px 20px 72px}.entry-copy{width:100%}.entry-brand .brand-logo{width:106px;height:35px}.entry-title{margin-top:24px;font-size:58px}.entry-subtitle{font-size:17px}.entry-desc{font-size:12px;line-height:1.75;max-width:94%}.entry-actions{display:flex;flex-wrap:wrap}.entry-actions .primary{min-height:48px}.entry-meta{font-size:10px}.entry-version{right:16px;bottom:14px}.entry-video-label{display:none}.time-fallback::before{left:68%;top:32%;width:82vw}.time-fallback::after{left:68%;top:32%;width:56vw}.more-actions{grid-template-columns:1fr}.more-actions .danger-tool{grid-column:auto}.mode-launch .subject-modes{gap:10px}.mode-launch .subject-mode{min-height:112px;padding:14px}.mode-launch .creation-mode{min-height:128px}.mode-launch .subject-mode strong{font-size:21px}.mode-launch .subject-mode span{max-width:100%;font-size:11px}.mode-launch .dlg-head h2{font-size:22px}.guide{width:min(330px,82%);padding-right:42px}}
 </style>
 
-<link rel="preload" as="video" href="./assets/tiangong-time-travel.mp4?v=0.5.0" type="video/mp4">
 <style id="v11-lele-sunlit-style">
-/* ===== V0.5.0《乐乐的万物合成台》：半透案台全景美术 × 双难度分级 × 六时代符石/BGM区分 × 分步引导 × 真随机题库 ===== */
+/* ===== V0.5.1《乐乐的万物合成台》：1080P 全清流畅开场动画 × 半透案台全景美术 × 双难度 × 六时代视听 ===== */
 :root{
   --ink:#162e46;--ink-soft:#3d566d;--ink-dim:#5c748a;
   --gold:#e8a331;--gold-hi:#fff6dc;--jade:#1f9d87;
   --display:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --serif:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
   --sans:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
-  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.0");
+  --scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.1");
   --app-w:100vw;--app-h:100dvh;
 }
-body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.0")}
-body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.5.0")}
-body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.5.0")}
-body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.5.0")}
-body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.5.0")}
-body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.5.0")}
+body[data-era-index="0"]{--scene-art:url("./assets/art/era-0-chaos.webp?v=0.5.1")}
+body[data-era-index="1"]{--scene-art:url("./assets/art/era-1-civilization.webp?v=0.5.1")}
+body[data-era-index="2"]{--scene-art:url("./assets/art/era-2-steam.webp?v=0.5.1")}
+body[data-era-index="3"]{--scene-art:url("./assets/art/era-3-electric.webp?v=0.5.1")}
+body[data-era-index="4"]{--scene-art:url("./assets/art/era-4-information.webp?v=0.5.1")}
+body[data-era-index="5"]{--scene-art:url("./assets/art/era-5-space.webp?v=0.5.1")}
 
 html,body{background:#dbeeff;color:var(--ink)}
 /* 彻底去除白雾遮罩与提亮滤镜，直接展示原生明亮美术 */
@@ -803,23 +802,28 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 .era-gift strong{color:#15314d}
 
 /* ==================== 明亮原生开场主界面（零白雾、无副标题、无重播键、无公告按钮、零首帧闪现） ==================== */
-.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.5.0") center/cover no-repeat}
+.entry-screen{background:#d8edfc url("./assets/art/entry-scene.webp?v=0.5.1") center/cover no-repeat}
 .entry-screen.intro-playing{background:#fffdf6!important;animation:none!important}
 .entry-screen.intro-playing .entry-shell{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(14px)}
 .entry-screen:not(.intro-playing) .entry-shell{opacity:1;visibility:visible;transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
 .entry-screen::before{display:none!important}
 .entry-visual{background:#fffdf6!important;transition:opacity .6s ease}
 .entry-visual.video-done{opacity:0;pointer-events:none}
-.entry-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fffdf6;opacity:1;transition:opacity .45s ease}
+.entry-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fffdf6;opacity:1;transition:opacity .35s ease}
 .entry-screen.intro-loading .entry-visual video{opacity:0}
 .intro-loader{
-  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
   background:radial-gradient(circle at 50% 42%,#fffef9 0%,#eef7ff 62%,#fff2d8 100%);
   opacity:0;pointer-events:none;transition:opacity .35s ease;
 }
 .entry-screen.intro-loading .intro-loader{opacity:1;pointer-events:auto}
 .intro-loader img{width:84px;height:84px;border-radius:50%;border:3px solid #f2b749;box-shadow:0 10px 26px rgba(48,32,12,.18);animation:leleBob 1.8s ease-in-out infinite}
 .intro-loader span{padding:6px 16px;border-radius:999px;background:rgba(255,253,247,.94);border:1.5px solid #e2b45e;color:#15314d;font-size:14px;font-weight:800;letter-spacing:.04em}
+.intro-load-bar{width:min(240px,62vw);height:8px;border-radius:999px;background:rgba(21,49,77,.12);overflow:hidden;border:1px solid rgba(226,180,94,.6)}
+.intro-load-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2bb99f,#f0b338);transition:width .16s linear}
+.intro-play-bar{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:6;background:rgba(255,255,255,.28);pointer-events:none}
+.intro-play-fill{height:100%;width:0%;background:linear-gradient(90deg,#2bb99f,#ffd466);transition:width .12s linear}
+.entry-screen:not(.intro-playing) .intro-play-bar,.entry-screen.intro-loading .intro-play-bar{opacity:0}
 .intro-controls{z-index:12}
 .era-diff-badge{
   display:inline-block;padding:1px 7px;border-radius:999px;margin-left:5px;
@@ -860,7 +864,7 @@ dialog::backdrop{background:rgba(20,34,50,.48);backdrop-filter:blur(5px)}
 #subjectDlg.mode-launch{
   position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
   margin:0;border:0;border-radius:0;overflow:hidden;
-  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.5.0") center/cover no-repeat;
+  background:#cce7fc url("./assets/art/mode-scene.webp?v=0.5.1") center/cover no-repeat;
   box-shadow:none;
 }
 #subjectDlg.mode-launch[open]{display:flex;flex-direction:column}
@@ -1080,7 +1084,7 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 <canvas id="deskCanvas" aria-hidden="true"></canvas>
 <div class="lantern-glow" aria-hidden="true"></div><div class="desk-edge" aria-hidden="true"></div>
 <header class="topbar">
-  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.0" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
+  <div class="brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.1" alt="思考乐"></span><div class="brand-title">乐乐的万物合成台</div><span id="brandIcon" hidden aria-hidden="true"></span></div>
   <div class="tool-group" aria-label="案台工具">
     <button type="button" class="wood-btn jade book-tool" id="bookBtn" title="万物图鉴" aria-label="万物图鉴"><span class="tool-symbol" aria-hidden="true">▦</span><span id="bookCount">4</span></button>
     <button type="button" class="wood-btn audio-btn icon-only" id="audioBtn" title="音效与背景音乐" aria-label="音效与背景音乐"></button>
@@ -1090,12 +1094,12 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 <main class="workspace" id="workspace">
   <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <div class="era-hud" id="eraHud"><button type="button" class="era-nav" id="eraRibbon" aria-label="当前篇章" title="点击查看时代长卷，左右滑动切换已解锁篇章"></button><button type="button" class="era-progress-pill" id="eraProgressPill" title="点击查看时代长卷"><div class="era-prog-top"><strong id="eraProgName">洪荒时代<em class="era-diff-badge" id="eraDiffBadge">轻松模式</em></strong><span id="eraProgCount">0 / 6</span></div><div class="era-prog-bar"><div class="era-prog-fill" id="eraProgFill"></div></div><div class="era-prog-tip" id="eraProgTip">自由碰撞探索，再发现 6 件新造物即可迈入下一时代</div></button></div>
-  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
+  <div class="hint-popup" id="hintPopup" role="status" aria-live="polite" hidden><img class="hint-popup-avatar" src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"><div class="hint-popup-body"><div class="hint-popup-head"><span class="hint-popup-tag" id="hintPopupTag">乐乐灵感提示</span><strong id="hintPopupFormula"></strong></div><p id="hintPopupWhy"></p></div><button type="button" class="hint-popup-close" id="hintPopupClose" aria-label="收起提示">×</button></div>
   <div class="guide hidden" id="guide" aria-hidden="true"><button type="button" class="guide-close" id="guideClose" aria-label="关闭提示">×</button><strong>两物相撞，合成万物</strong><span></span><small class="guide-era" id="guideEra"></small></div>
   <div class="tour-layer" id="tourLayer" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden>
     <div class="tour-spotlight" id="tourSpotlight" aria-hidden="true"></div>
     <div class="tour-card" id="tourCard">
-      <div class="tour-head"><img src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"><div class="tour-head-copy"><span class="tour-step-tag" id="tourStepTag">引导 1 / 5</span><h3 id="tourTitle">欢迎来到万物合成台</h3></div></div>
+      <div class="tour-head"><img src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"><div class="tour-head-copy"><span class="tour-step-tag" id="tourStepTag">引导 1 / 5</span><h3 id="tourTitle">欢迎来到万物合成台</h3></div></div>
       <p class="tour-desc" id="tourDesc"></p>
       <div class="tour-actions"><button type="button" class="tour-skip" id="tourSkip">跳过引导</button><div class="tour-nav"><button type="button" class="secondary" id="tourPrev" hidden>上一步</button><button type="button" class="primary" id="tourNext">下一步</button></div></div>
     </div>
@@ -1105,7 +1109,7 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
       <button type="button" class="wood-btn" id="arrangeBtn" title="整理符石（拖动时自动展开）" aria-label="整理符石"><span class="tool-symbol" aria-hidden="true">◇</span><span>整理符石</span></button>
       <button type="button" class="wood-btn" id="clearBtn" title="清空案台（拖动时自动展开）" aria-label="清空案台，不影响图鉴"><span class="tool-symbol" aria-hidden="true">⌫</span><span>清空案台</span></button>
     </div>
-    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，拖两枚符石撞一撞吧</div></div>
+    <div class="lele-buddy" id="leleBuddy" aria-live="polite"><button type="button" class="lele-avatar-btn" id="leleBuddyBtn" title="点我拿灵感线索" aria-label="点乐乐获取灵感线索"><img src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"></button><div class="lele-speech" id="leleSpeech">嗨，拖两枚符石撞一撞吧</div></div>
   </div>
   <div id="boardLayer" aria-label="天工案台操作区"></div>
   <aside class="vault" id="vault" aria-label="中式多宝格元素库">
@@ -1128,9 +1132,9 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 
 <dialog id="bookDlg"><div class="dlg-head"><h2>万物演化图鉴</h2><button type="button" class="dlg-close" data-close="bookDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="book-tabs"><button type="button" class="wood-btn active" id="tabDisc">全部发现</button><button type="button" class="wood-btn" id="tabMs">时代钥匙</button></div><div class="book-grid" id="bookGrid"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="bookDlg">返回案台</button></div></dialog>
 <dialog id="resetDlg" aria-labelledby="resetTitle"><div class="dlg-head"><h2 id="resetTitle">重新开始？</h2><button type="button" class="dlg-close" data-close="resetDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">当前案台、已解锁图鉴和时代进度都会清空，且无法撤销。</p></div><div class="dlg-foot"><button type="button" class="secondary" id="cancelReset" data-close="resetDlg">继续游戏</button><button type="button" class="primary danger" id="confirmReset">清空并重新开始</button></div></dialog>
-<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><div class="diff-switcher" role="group" aria-label="选择游戏难度"><button type="button" class="diff-pill active" data-diff="easy" title="合成指定数量物品即可解锁下一时代">轻松探索</button><button type="button" class="diff-pill" data-diff="hard" title="必须合出隐藏时代钥匙才能解锁下一时代">密钥挑战</button></div><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="mode-diff-banner"><strong>当前难度说明：</strong><span id="modeDiffExplain">累计发现指定数量的新造物即可迈入下一时代（适合初次探索）</span></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><em class="mode-badge">自由创造</em><img src="./assets/art/card-free.webp?v=0.5.0" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math4.webp?v=0.5.0" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math5.webp?v=0.5.0" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math6.webp?v=0.5.0" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
-<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
-<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
+<dialog id="subjectDlg" class="mode-launch" aria-labelledby="subjectTitle"><div class="dlg-head"><div class="mode-head-left"><button type="button" class="mode-back-btn" id="modeBackBtn">← 返回</button><h2 id="subjectTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐">选择游戏模式</h2></div><div class="mode-head-right"><div class="diff-switcher" role="group" aria-label="选择游戏难度"><button type="button" class="diff-pill active" data-diff="easy" title="合成指定数量物品即可解锁下一时代">轻松探索</button><button type="button" class="diff-pill" data-diff="hard" title="必须合出隐藏时代钥匙才能解锁下一时代">密钥挑战</button></div><button type="button" class="secondary" id="reviewOpenBtn">错题回顾</button></div></div><div class="mode-diff-banner"><strong>当前难度说明：</strong><span id="modeDiffExplain">累计发现指定数量的新造物即可迈入下一时代（适合初次探索）</span></div><div class="dlg-body"><div class="subject-modes" id="subjectModes"><button type="button" class="subject-mode creation-mode" data-subject-mode="free"><span class="mode-art"><em class="mode-badge">自由创造</em><img src="./assets/art/card-free.webp?v=0.5.1" alt="自由探索"></span><span class="mode-info"><span><strong>自由探索</strong><span>随意组合万物，探索六大时代</span></span><b class="mode-cta">开始探索</b></span></button><button type="button" class="subject-mode" data-subject-grade="4"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math4.webp?v=0.5.1" alt="四年级数学"></span><span class="mode-info"><span><strong>四年级数学</strong><span>整数 · 小数 · 图形与关系</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="5"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math5.webp?v=0.5.1" alt="五年级数学"></span><span class="mode-info"><span><strong>五年级数学</strong><span>分数 · 因数倍数 · 体积</span></span><b class="mode-cta">进入挑战</b></span></button><button type="button" class="subject-mode" data-subject-grade="6"><span class="mode-art"><em class="mode-badge math">学科挑战</em><img src="./assets/art/card-math6.webp?v=0.5.1" alt="六年级数学"></span><span class="mode-info"><span><strong>六年级数学</strong><span>百分数 · 比例 · 圆与圆柱</span></span><b class="mode-cta">进入挑战</b></span></button></div></div></dialog>
+<dialog id="mathDlg" class="math-dialog" aria-labelledby="mathTitle"><div class="dlg-head"><h2 id="mathTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"><span>乐乐 · 造物激活题</span></h2><span class="math-grade" id="mathGrade">四年级</span></div><div class="dlg-body"><div class="math-kicker"><span id="mathKind">新造物激活</span><span id="mathProgress">本题不倒计时</span></div><div class="math-result"><span class="math-result-art" id="mathArt"></span><div class="math-result-copy"><small>完成题目后点亮</small><strong id="mathResultName">待激活造物</strong><span id="mathFormula"></span></div></div><div class="math-topic" id="mathTopic"></div><div class="math-stem" id="mathStem"></div><div class="math-unit" id="mathUnit"></div><div class="math-choices" id="mathChoices"></div><div class="math-feedback" id="mathFeedback" role="status" aria-live="polite">选一个答案。答错也可以继续试，合成结果会为你保留。</div></div><div class="dlg-foot math-foot"><span class="math-foot-note">第一次答错看方法，第二次答错看分步；也可以请乐乐带着完成。</span><div class="math-actions"><button type="button" class="secondary" id="mathGuide" hidden>跟乐乐分步做</button><button type="button" class="primary" id="mathGuidedDone" hidden>我会了，点亮造物</button></div></div></dialog>
+<dialog id="summaryDlg" aria-labelledby="summaryTitle"><div class="dlg-head"><h2 id="summaryTitle"><img class="lele-mini-badge" src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"><span>乐乐 · 十题学习小结</span></h2></div><div class="dlg-body"><p class="dlg-lead" id="summaryLead"></p><div class="summary-grid"><div class="summary-cell"><strong id="summaryDone">10</strong><span>完成答题</span></div><div class="summary-cell"><strong id="summaryFirst">0</strong><span>一次答对</span></div><div class="summary-cell"><strong id="summaryHelp">0</strong><span>使用提示</span></div></div><div class="summary-topics" id="summaryTopics"></div><div class="subject-note">小结记录保存在本机存档中，用于决定下一题的帮助多少，不代表考试分数或能力排名。</div></div><div class="dlg-foot"><button type="button" class="primary" id="summaryContinue">继续探索</button></div></dialog>
 <dialog id="reviewDlg" aria-labelledby="reviewTitle"><div class="dlg-head"><h2 id="reviewTitle">错题回顾 · 重新想一想</h2><button type="button" class="dlg-close" data-close="reviewDlg" aria-label="关闭">×</button></div><div class="dlg-body"><p class="dlg-lead">同一道题只收录一次。答对后会标记为已订正，不改变本轮答题统计。</p><div class="review-list" id="reviewList"></div></div><div class="dlg-foot"><button type="button" class="secondary" data-close="reviewDlg">关闭回顾</button></div></dialog>
 <dialog id="moreDlg" class="more-dialog" aria-labelledby="moreTitle"><div class="dlg-head"><h2 id="moreTitle">案台工具</h2><button type="button" class="dlg-close" data-close="moreDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="more-actions">
 <button type="button" class="wood-btn" id="subjectBtn" title="自由探索 / 数学学科挑战" aria-label="选择自由探索或数学学科挑战"><span class="tool-symbol" aria-hidden="true">∑</span><span>选择玩法</span></button>
@@ -1142,19 +1146,19 @@ html.compact-landscape .review-options{grid-template-columns:repeat(2,minmax(0,1
 <button type="button" class="wood-btn danger-tool" id="resetBtn" title="重新开始（需确认）" aria-label="重新开始，需要二次确认"><span class="tool-symbol" aria-hidden="true">↻</span><span>重新开始</span></button>
 </div></div></dialog>
 <section class="entry-screen intro-playing intro-loading" id="entryScreen" aria-labelledby="entryTitle">
-  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.5.0" alt="乐乐"><span>正在开启乐乐的时光通道…</span></div><video id="entryVideo" src="./assets/tiangong-time-travel.mp4?v=0.5.0" autoplay muted playsinline webkit-playsinline preload="auto" aria-label="乐乐的万物合成台开场动画"></video><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
+  <div class="entry-visual" id="entryVisual"><div class="time-fallback" aria-hidden="true"><div class="time-fallback-core"></div></div><div class="intro-loader" id="introLoader"><img src="./assets/art/lele-companion.webp?v=0.5.1" alt="乐乐"><span id="introLoaderText">正在加载 1080P 高清开场动画…</span><div class="intro-load-bar"><div class="intro-load-fill" id="introLoadFill"></div></div></div><video id="entryVideo" data-src="./assets/tiangong-time-travel.mp4?v=0.5.1" muted playsinline webkit-playsinline preload="auto" aria-label="乐乐的万物合成台 1080P 高清开场动画"></video><div class="intro-play-bar" id="introPlayBar"><div class="intro-play-fill" id="introPlayFill"></div></div><div class="entry-video-label" id="entryVideoLabel" hidden></div></div>
   <div class="intro-controls" id="introControls"><button type="button" class="intro-pill" id="introMute" aria-label="切换开场动画声音">开启声音</button><button type="button" class="intro-pill skip-btn" id="introSkip" aria-label="跳过开场动画">跳过动画 ▸</button></div>
   <div class="entry-shell">
     <div class="entry-copy">
-      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.0" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
+      <div class="entry-brand"><span class="brand-logo"><img src="./assets/sikole-logo.png?v=0.5.1" alt="思考乐"></span><span class="entry-kicker">无界少年 · 乐乐陪你造万物</span></div>
       <div class="entry-title-wrap"><h1 class="entry-title" id="entryTitle">乐乐的万物合成台</h1></div>
       <div class="entry-actions"><button type="button" class="primary" id="entryStart">开始探索</button></div>
       <div class="entry-save" id="entrySaveNote"></div>
     </div>
-    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.5.0</div>
+    <div class="entry-version" id="entryVersion">乐乐的万物合成台 · V0.5.1</div>
   </div>
 </section>
-<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.5.0</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>全景半透案台与六时代视听进化</strong><p>台面升级为通透微光边框，完整呈现六大时代乐乐全景画卷；每个时代拥有独立符石光环外观与专属风格背景音乐。</p></div><div class="update-item"><strong>双难度分级与分步新手引导</strong><p>新增「轻松探索（按发现数解锁）」与「密钥挑战（需合出隐藏钥匙）」两档难度并保留神秘感；左下整理/清空平时收起、拖动时自动展开；新增可跳过/上一步/下一步的分步引导。</p></div><div class="update-item"><strong>真随机 72 题库与即播开场动画</strong><p>四至六年级数学题库扩容至 72 题并启用不重复随机抽题池；优化开场动画加载与防卡顿机制。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
+<dialog id="newsDlg" aria-labelledby="newsTitle"><div class="dlg-head"><h2 id="newsTitle">更新公告 · V0.5.1</h2><button type="button" class="dlg-close" data-close="newsDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="update-list"><div class="update-item"><strong>全景半透案台与六时代视听进化</strong><p>台面升级为通透微光边框，完整呈现六大时代乐乐全景画卷；每个时代拥有独立符石光环外观与专属风格背景音乐。</p></div><div class="update-item"><strong>双难度分级与分步新手引导</strong><p>新增「轻松探索（按发现数解锁）」与「密钥挑战（需合出隐藏钥匙）」两档难度并保留神秘感；左下整理/清空平时收起、拖动时自动展开；新增可跳过/上一步/下一步的分步引导。</p></div><div class="update-item"><strong>真随机 72 题库与即播开场动画</strong><p>四至六年级数学题库扩容至 72 题并启用不重复随机抽题池；优化开场动画加载与防卡顿机制。</p></div><div class="update-item"><strong>六时代场景焕新</strong><p>洪荒、文明、蒸汽、电气、信息、星际均有独立场景美术；玩法选择也换成时空工坊背景。</p></div><div class="update-item"><strong>工具收拢与提示修复</strong><p>右上角只保留图鉴、声音和更多三个符号；其余工具收进更多面板。引导卡关闭按钮已调整层级与点击区域。</p></div><div class="update-item"><strong>保留原有进度</strong><p>自由合成、数学挑战、冷知识、时代结算、背景乐和本机存档继续可用，旧版本地存档可恢复。</p></div><div class="update-item fun"><strong>趣味告示</strong><p>今天的云很像一团没合成成功的棉花，适合再试一种新组合。</p></div></div></div><div class="dlg-foot"><button type="button" class="primary" data-close="newsDlg">知道了</button></div></dialog>
 <dialog id="saveDlg" aria-labelledby="saveTitle"><div class="dlg-head"><h2 id="saveTitle">本机存档</h2><button type="button" class="dlg-close" data-close="saveDlg" aria-label="关闭">×</button></div><div class="dlg-body"><div class="save-status" id="saveStatus">进度会自动保存在当前浏览器中。</div><p class="save-detail">保存内容包括已解锁图鉴、时代篇章、案台符石、学科模式、答题与错题记录。接口密钥不会写入本机存档；清除浏览器站点数据会删除进度。</p></div><div class="dlg-foot"><button type="button" class="secondary" data-close="saveDlg">返回案台</button><button type="button" class="primary" id="saveNowBtn">立即保存</button></div></dialog>
 <script>
 (function(){
@@ -1880,7 +1884,7 @@ $("mathGuide").addEventListener("click",showMathGuide);$("mathGuidedDone").addEv
 $("mathDlg").addEventListener("cancel",e=>e.preventDefault());$("summaryDlg").addEventListener("cancel",e=>e.preventDefault());
 $("summaryContinue").addEventListener("click",()=>{summaryOpen=false;$("summaryDlg").close();setLore("继续探索","新造物答题激活；同一种造物每重复合成 3 次，出现一次短复习。")});
 /* ===== V0.8：时代趣味、冷知识、本机存档与品牌入场 ===== */
-const GAME_VERSION="0.5.0",SAVE_KEY="tiangong_local_save_v1";
+const GAME_VERSION="0.5.1",SAVE_KEY="tiangong_local_save_v1";
 const ERA_FUN=[
  "洪荒小剧场：水、火、土、风还不会自己写历史，它们正等你的第一次组合。",
  "文明小剧场：一块砖很普通，许多砖按秩序砌起来，就能围住一座城。",
@@ -1945,9 +1949,12 @@ $("saveBtn").addEventListener("click",()=>{updateSaveUI();$("saveDlg").showModal
 const entryVideo=$("entryVideo"),introMute=$("introMute"),introSkip=$("introSkip"),entryReplay=$("entryReplay");
 const SEEN_VER_KEY="lele_seen_version";
 function checkVersionUpdatePopup(){try{const prev=localStorage.getItem(SEEN_VER_KEY);localStorage.setItem(SEEN_VER_KEY,GAME_VERSION);if(prev&&prev!==GAME_VERSION&&!$("newsDlg").open){$("newsDlg").showModal();return true}}catch(_){}return false}
-let introDone=false,introWatchTimer=null;
-function finishIntro(){introDone=true;clearInterval(introWatchTimer);introWatchTimer=null;$("entryScreen").classList.remove("intro-playing","intro-loading");$("entryVisual").classList.add("video-done");if(entryVideo&&!entryVideo.paused)entryVideo.pause();checkVersionUpdatePopup()}
-function startIntro(withSound){if(reducedMotion||$("entryVisual").classList.contains("video-missing")||!entryVideo||!entryVideo.getAttribute("src")){finishIntro();return}introDone=false;clearInterval(introWatchTimer);$("entryVisual").classList.remove("video-done");$("entryScreen").classList.add("intro-playing");if(entryVideo.readyState<2)$("entryScreen").classList.add("intro-loading");else $("entryScreen").classList.remove("intro-loading");if(entryVideo.currentTime>0.2){try{entryVideo.currentTime=0}catch(_){}}entryVideo.muted=!withSound;if(introMute)introMute.textContent=entryVideo.muted?"开启声音":"静音播放";const reveal=()=>{$("entryScreen").classList.remove("intro-loading")};entryVideo.addEventListener("playing",reveal,{once:true});entryVideo.addEventListener("loadeddata",reveal,{once:true});const p=entryVideo.play();if(p&&p.catch)p.catch(()=>{entryVideo.muted=true;if(introMute)introMute.textContent="开启声音";const p2=entryVideo.play();if(p2&&p2.catch)p2.catch(()=>finishIntro())});let lastT=-1,stuckMs=0;introWatchTimer=setInterval(()=>{if(introDone){clearInterval(introWatchTimer);return}const ct=entryVideo.currentTime||0;if(ct>0.03)reveal();if(ct===lastT){stuckMs+=500;if(stuckMs>=2600){finishIntro()}}else{lastT=ct;stuckMs=0}},500)}
+let introDone=false,introBlobUrl=null,introAbort=null;
+function setIntroLoadPct(pct){const p=clamp(Math.round(pct),0,100);if($("introLoadFill"))$("introLoadFill").style.width=p+"%";if($("introLoaderText"))$("introLoaderText").textContent=p>=100?"准备就绪，即将播放…":"正在加载 1080P 高清开场动画 "+p+"%…"}
+if(entryVideo)entryVideo.addEventListener("timeupdate",()=>{if(entryVideo.duration>0&&$("introPlayFill"))$("introPlayFill").style.width=Math.min(100,entryVideo.currentTime/entryVideo.duration*100).toFixed(1)+"%"});
+function finishIntro(){introDone=true;if(introAbort){try{introAbort.abort()}catch(_){}introAbort=null}$("entryScreen").classList.remove("intro-playing","intro-loading");$("entryVisual").classList.add("video-done");if(entryVideo&&!entryVideo.paused)entryVideo.pause();checkVersionUpdatePopup()}
+function launchVideoPlay(withSound){if(introDone||!entryVideo)return;entryVideo.muted=!withSound;if(introMute)introMute.textContent=entryVideo.muted?"开启声音":"静音播放";const reveal=()=>{$("entryScreen").classList.remove("intro-loading")};entryVideo.addEventListener("playing",reveal,{once:true});entryVideo.addEventListener("loadeddata",reveal,{once:true});if(entryVideo.readyState>=2)reveal();const p=entryVideo.play();if(p&&p.catch)p.catch(()=>{entryVideo.muted=true;if(introMute)introMute.textContent="开启声音";const p2=entryVideo.play();if(p2&&p2.catch)p2.catch(()=>finishIntro())})}
+async function startIntro(withSound){const rawSrc=entryVideo&&(entryVideo.dataset.src||entryVideo.getAttribute("src"));if(reducedMotion||$("entryVisual").classList.contains("video-missing")||!entryVideo||!rawSrc){finishIntro();return}introDone=false;$("entryVisual").classList.remove("video-done");$("entryScreen").classList.add("intro-playing","intro-loading");if($("introPlayFill"))$("introPlayFill").style.width="0%";if(introBlobUrl){if(entryVideo.src!==introBlobUrl)entryVideo.src=introBlobUrl;try{entryVideo.currentTime=0}catch(_){}launchVideoPlay(withSound);return}if(/^https?:$/i.test(location.protocol)&&typeof fetch==="function"){try{introAbort=new AbortController();const timer=setTimeout(()=>{try{introAbort&&introAbort.abort()}catch(_){}},22000);const resp=await fetch(rawSrc,{signal:introAbort.signal});clearTimeout(timer);if(!resp.ok)throw new Error("HTTP "+resp.status);const total=Number(resp.headers.get("content-length")||0);let blob;if(resp.body&&resp.body.getReader&&total>0){const reader=resp.body.getReader(),chunks=[];let got=0;for(;;){const{done,value}=await reader.read();if(done)break;if(introDone)return;chunks.push(value);got+=value.byteLength;setIntroLoadPct(got/total*100)}blob=new Blob(chunks,{type:"video/mp4"})}else{setIntroLoadPct(60);blob=await resp.blob();setIntroLoadPct(100)}if(introDone)return;introBlobUrl=URL.createObjectURL(blob);entryVideo.src=introBlobUrl;entryVideo.load();launchVideoPlay(withSound);return}catch(_){if(introDone)return}}if(!entryVideo.getAttribute("src")){entryVideo.src=rawSrc;entryVideo.load()}if(entryVideo.currentTime>0.2){try{entryVideo.currentTime=0}catch(_){}}launchVideoPlay(withSound)}
 entryVideo.addEventListener("error",()=>{$("entryVisual").classList.add("video-missing");finishIntro();if(entryReplay)entryReplay.hidden=true});
 entryVideo.addEventListener("ended",()=>finishIntro());
 if(introSkip)introSkip.addEventListener("click",()=>finishIntro());
