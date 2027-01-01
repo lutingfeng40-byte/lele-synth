@@ -68,6 +68,9 @@
 .scene-action.live:after{left:50%;bottom:34%;width:15%;height:3%}
 .hero{aspect-ratio:.76}
 .hero img{height:100%}
+.hero.live,#work:is(.arrived,.electric) #driver.live{animation:none}
+#work.running #driver.live{animation-name:driverExit}
+@keyframes driverExit{to{transform:translateX(-50%);opacity:0}}
 #work.night #driver.live{display:block;opacity:1;bottom:13%;height:22cqh}
 
 html :is(#subjectDlg,#diffDlg).mode-launch,html.compact-landscape :is(#subjectDlg,#diffDlg).mode-launch{background-size:155% auto;background-position:left center}
