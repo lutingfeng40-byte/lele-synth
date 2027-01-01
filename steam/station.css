@@ -51,3 +51,24 @@
 
 #bgm{position:absolute;right:var(--edge);top:calc(var(--top) + clamp(51px,8vmin,71px));padding:0;width:clamp(42px,6.6vmin,60px);aspect-ratio:1;border-radius:50%;z-index:4;font-size:1.25em}
 #sound[hidden]+#bgm,#game:has(.open:not([hidden])) #bgm{display:none}
+.liveLele{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;width:auto;aspect-ratio:.8;pointer-events:none;filter:drop-shadow(0 5px 4px #29170955);z-index:1}
+.liveHome,.liveBadge,.liveEra{position:relative;display:block;flex:none;line-height:0}
+.liveHome.live img,.liveBadge.live img,.hero.live img,#driver.live img{opacity:0}
+.liveHome .liveLele{height:137%;bottom:2%;filter:drop-shadow(0 0 4px #fff5ce) drop-shadow(0 7px 6px #80431288)}
+.liveBadge{border-radius:50%;overflow:hidden;background:#ffedbb}
+.liveBadge .liveLele{width:100%;aspect-ratio:auto;filter:none}
+.liveEra{overflow:hidden;min-height:0}
+.liveEra.live #eraIntroImage,.era-picture.live #eraCover{object-position:left center;transform-origin:left;transform:scale(1.55)}
+.liveEra .liveLele,.era-picture .liveLele{height:84%;bottom:4%}
+.scene-action.live::before,.scene-action.live::after{visibility:hidden}
+.scene-action .liveLele{height:32%;bottom:34%;opacity:.98}
+.qScene.live{background-size:100% 100%,155% 115%;background-position:center,left center}
+.qScene .liveLele{height:39%;left:84%;bottom:12%}
+.qScene.live:after,.scene-action.live:after{content:'';visibility:visible;position:absolute;inset:auto auto 12% 84%;width:14%;height:4%;background:radial-gradient(ellipse,#28180599,transparent 68%);transform:translateX(-50%);mask:none;opacity:1;pointer-events:none}
+.scene-action.live:after{left:50%;bottom:34%;width:15%;height:3%}
+.hero{aspect-ratio:.76}
+.hero img{height:100%}
+#work.night #driver.live{display:block;opacity:1;bottom:13%;height:22cqh}
+
+html :is(#subjectDlg,#diffDlg).mode-launch,html.compact-landscape :is(#subjectDlg,#diffDlg).mode-launch{background-size:155% auto;background-position:left center}
+html.compact-landscape .liveEra{height:100%}
